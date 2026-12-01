@@ -160,14 +160,14 @@ const es: Content = {
         tag: 'prácticas',
         bullets: [
           'Desarrollo full stack en **Laravel, Livewire, React/Inertia y Filament** sobre una plataforma de ortodoncia en producción, dentro de un **equipo de 6 personas**.',
-          'Nuevas funcionalidades en una herramienta interna de gestión de proyectos con agentes de IA y en las pantallas de fabricación, con login de operarios por QR.',
+          'Desarrollo de nuevas funcionalidades para una herramienta interna de gestión de proyectos basada en agentes de IA y para el sistema de planta de fabricación, incluido el acceso de operarios mediante QR.',
           '**Rediseño completo de forestadent.studio**, de la identidad visual al código: web bilingüe con registro de clínicas.',
-          'Trabajo diario con Claude Code y agentes de IA en todo el ciclo: diseño, código, tests automatizados y revisión de PRs.',
+          'Uso diario de herramientas de IA en todo el ciclo de desarrollo: diseño, código, tests automatizados y revisión de PRs.',
         ],
         pdfBullets: [
           'Desarrollo full stack en **Laravel, Livewire, React y Filament** sobre una plataforma de ortodoncia en producción, en un **equipo de 6 personas**.',
-          'Herramienta interna de gestión con agentes de IA y pantallas de fabricación con login de operarios por QR.',
-          'Trabajo diario con Claude Code y agentes de IA en todo el ciclo: diseño, código, tests y revisión de PRs.',
+          'Desarrollo de funcionalidades para una herramienta interna de gestión de proyectos basada en agentes de IA y para el sistema de planta, con acceso de operarios mediante QR.',
+          'Uso diario de herramientas de IA en todo el ciclo de desarrollo: diseño, código, tests y revisión de PRs.',
         ],
       },
       {
@@ -232,7 +232,7 @@ const es: Content = {
     ],
     others: [
       { tag: 'IA', kind: 'ai', title: 'Asistente con LLMs', description: 'Motor de herramientas con permisos, MCP y privacidad de datos.' },
-      { tag: 'interno', kind: 'internal', title: 'Pantallas de fabricación', description: 'Login de operarios con QR en planta.' },
+      { tag: 'interno', kind: 'internal', title: 'Pantallas de fabricación', description: 'Acceso de operarios mediante QR en planta.' },
       { tag: 'diseño', kind: 'design', title: 'Banners de producto', description: 'Piezas para el lanzamiento de novedades.' },
     ],
     othersPdf: 'Además, en Forestadent: asistente con LLMs, pantallas de fabricación con login por QR y banners de producto.',
@@ -243,7 +243,7 @@ const es: Content = {
       { id: 'ux', title: 'UX/UI', items: ['Figma', 'Diseño de interfaces', 'Wireframes', 'Prototipado', 'Investigación de usuarios', 'Usabilidad', 'Accesibilidad', 'Diseño responsive', 'Design systems'] },
       { id: 'front', title: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Vue', 'Tailwind', 'HTML', 'CSS'] },
       { id: 'back', title: 'Backend', items: ['PHP', 'Laravel', 'Livewire', 'Filament', 'Node', 'Express', 'MySQL', 'MongoDB', 'Prisma'] },
-      { id: 'ai', title: 'IA', items: ['LLMs', 'Claude Code', 'MCP', 'Agentes'] },
+      { id: 'ai', title: 'IA', items: ['LLMs', 'Asistentes de código con IA', 'MCP', 'Agentes'] },
       { id: 'tools', title: 'Herramientas', items: ['Git', 'GitHub', 'Docker', 'Pest', 'Postman'] },
     ],
   },
@@ -366,14 +366,14 @@ const en: Content = {
         tag: 'internship',
         bullets: [
           'Full stack development with **Laravel, Livewire, React/Inertia and Filament** on an orthodontics platform in production, as part of a **team of 6 people**.',
-          'New features for an internal project management tool with AI agents and for the manufacturing screens, with operator login via QR.',
+          'Delivered new features for an internal project management tool powered by AI agents and for the manufacturing shop-floor system, including QR-based operator sign-in.',
           '**Full redesign of forestadent.studio**, from visual identity to code: a bilingual site with clinic sign-up.',
-          'Daily work with Claude Code and AI agents across the whole cycle: design, code, automated tests and PR review.',
+          'Daily use of AI tools across the full development cycle: design, coding, automated testing and PR review.',
         ],
         pdfBullets: [
           'Full stack development with **Laravel, Livewire, React and Filament** on an orthodontics platform in production, in a **team of 6 people**.',
-          'Internal management tool with AI agents and manufacturing screens with operator login via QR.',
-          'Daily work with Claude Code and AI agents across the whole cycle: design, code, tests and PR review.',
+          'Built features for an internal project management tool powered by AI agents and for the shop-floor system, including QR-based operator sign-in.',
+          'Daily use of AI tools across the full development cycle: design, coding, testing and PR review.',
         ],
       },
       {
@@ -405,7 +405,7 @@ const en: Content = {
         bullets: [],
         pdfBullets: [],
         summary:
-          'Sold office furniture and turnkey office projects, winning SMEs and key accounts. Earlier, furniture installation and nationwide delivery.',
+          'Sales of office furniture and turnkey fit-out projects for SMEs and corporate accounts, from prospecting to closing. Previously, office furniture installation and nationwide delivery.',
       },
     ],
   },
@@ -438,10 +438,10 @@ const en: Content = {
     ],
     others: [
       { tag: 'AI', kind: 'ai', title: 'LLM assistant', description: 'Tool engine with permissions, MCP and data privacy.' },
-      { tag: 'internal', kind: 'internal', title: 'Manufacturing screens', description: 'Operator login via QR on the factory floor.' },
+      { tag: 'internal', kind: 'internal', title: 'Shop-floor screens', description: 'QR-based operator sign-in on the factory floor.' },
       { tag: 'design', kind: 'design', title: 'Product banners', description: 'Artwork for new product launches.' },
     ],
-    othersPdf: 'Also at Forestadent: LLM assistant, manufacturing screens with QR login and product banners.',
+    othersPdf: 'Also at Forestadent: an LLM-based assistant, shop-floor screens with QR-based sign-in, and product launch banners.',
   },
   stack: {
     title: 'Stack',
@@ -449,7 +449,7 @@ const en: Content = {
       { id: 'ux', title: 'UX/UI', items: ['Figma', 'Interface design', 'Wireframes', 'Prototyping', 'User research', 'Usability', 'Accessibility', 'Responsive design', 'Design systems'] },
       { id: 'front', title: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Vue', 'Tailwind', 'HTML', 'CSS'] },
       { id: 'back', title: 'Backend', items: ['PHP', 'Laravel', 'Livewire', 'Filament', 'Node', 'Express', 'MySQL', 'MongoDB', 'Prisma'] },
-      { id: 'ai', title: 'AI', items: ['LLMs', 'Claude Code', 'MCP', 'Agents'] },
+      { id: 'ai', title: 'AI', items: ['LLMs', 'AI coding assistants', 'MCP', 'Agents'] },
       { id: 'tools', title: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Pest', 'Postman'] },
     ],
   },
