@@ -1,0 +1,54 @@
+@import "tailwindcss";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource/jetbrains-mono/400.css";
+@import "@fontsource/newsreader/400-italic.css";
+
+@theme {
+  --color-ink-950: #14202a;   /* fondo */
+  --color-ink-900: #1b2a37;   /* paneles */
+  --color-ink-800: #25384a;
+  --color-line: #2a3d4e;      /* bordes */
+  --color-fg: #e9eff3;        /* texto */
+  --color-mute: #94a8b7;      /* texto secundario */
+  --color-teal: #79c7c3;      /* desarrollo / acento */
+  --color-teal-deep: #3f9c97;
+  --color-teal-print: #2f8a85;
+  --color-retail: #6c7f8f;    /* etapa retail */
+  --color-retail-print: #8796a3;
+  --color-amber: #f2b562;     /* solo IA */
+  --color-amber-print: #a8681c;
+  --color-paper: #ffffff;
+  --color-paper-fg: #17232e;
+  --color-paper-mute: #4f5d69;
+  --color-paper-rule: #dde3e8;
+
+  --font-sans: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-voice: "Newsreader", Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { @apply bg-ink-950 text-fg font-sans antialiased; }
+  :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: rgb(121 199 195 / .35); }
+}
+
+/* Línea temporal vertical. Cada hito dibuja su punto y el tramo hasta el siguiente,
+   en turquesa (desarrollo) o gris (retail). El hito de "cambio de rumbo" funde ambos. */
+.timeline { position: relative; padding-left: 2.25rem; }
+.timeline > li { position: relative; }
+.timeline > li::after {
+  content: ""; position: absolute; left: calc(-2.1rem + 6px); top: .4rem; bottom: -2rem; width: 3px;
+  background: var(--color-retail);
+}
+.timeline > li[data-era="dev"]::after { background: var(--color-teal); }
+.timeline > li[data-era="turn"]::after { top: -.5rem; background: linear-gradient(180deg, var(--color-teal), var(--color-retail)); }
+.timeline > li:last-child::after { display: none; }
+.timeline-dot::before {
+  z-index: 1;
+  content: ""; position: absolute; left: -2.1rem; top: .4rem; width: 15px; height: 15px; border-radius: 50%;
+  background: var(--color-ink-950); border: 3px solid var(--color-retail);
+}
+.timeline-dot[data-era="dev"]::before { background: var(--color-teal); border-color: var(--color-teal); }

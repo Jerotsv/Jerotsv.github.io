@@ -1,0 +1,353 @@
+// Todo el texto de la web y del PDF vive aquí. Para cambiar algo, edita este archivo.
+
+export type Lang = 'es' | 'en'
+
+export const contact = {
+  email: 'jeronimotsv@gmail.com',
+  linkedin: 'https://www.linkedin.com/in/jeronimotostadosanvicente',
+  linkedinLabel: 'linkedin.com/in/jeronimotostadosanvicente',
+  github: 'https://github.com/Jerotsv',
+  githubLabel: 'github.com/Jerotsv',
+  site: 'jerotsv.github.io',
+}
+
+export type Era = 'dev' | 'retail'
+
+export interface Job {
+  id: string
+  era: Era
+  company: string
+  place: string
+  when: string
+  whenShort: string
+  role: string
+  tag?: string
+  bullets: string[]
+  /** Versión resumida para el PDF de una página. */
+  pdfBullets: string[]
+  summary?: string
+}
+
+export interface Project {
+  id: 'fstudio' | 'tostado'
+  title: string
+  description: string
+  pdfDescription: string
+  stack: string[]
+  links: { label: string; href: string }[]
+  pdfUrl: string
+}
+
+export interface MiniProject {
+  tag: string
+  kind: 'ai' | 'internal' | 'design'
+  title: string
+  description: string
+}
+
+export interface Content {
+  meta: { title: string; htmlLang: string }
+  nav: { trajectory: string; projects: string; stack: string; contact: string; download: string; downloadShort: string; langLabel: string }
+  hero: { role: string; status: string; quote: string; lead: string; write: string }
+  spine: { year: string; label: string; detail: string }[]
+  trajectory: { title: string; sub: string; turn: string; jobs: Job[]; education: { when: string; title: string; detail: string } }
+  projects: { title: string; sub: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
+  stack: { title: string; sub: string; groups: { id: string; title: string; items: string[] }[] }
+  education: { title: string; sub: string; items: { title: string; short: string; when: string; whenShort: string; where: string; whereShort: string }[] }
+  footer: { title: string; availability: string }
+  pdf: { experience: string; projects: string; stack: string; education: string; webVersion: string }
+}
+
+const es: Content = {
+  meta: { title: 'Jerónimo Tostado · Full Stack Developer Junior', htmlLang: 'es' },
+  nav: {
+    trajectory: 'Trayectoria',
+    projects: 'Proyectos',
+    stack: 'Stack',
+    contact: 'Contacto',
+    download: 'Descargar CV',
+    downloadShort: 'CV',
+    langLabel: 'Cambiar idioma',
+  },
+  hero: {
+    role: 'Full Stack Developer Junior · UX/UI',
+    status: 'Disponible para incorporación · Madrid',
+    quote:
+      '15 años liderando equipos, gestionando recursos y optimizando procesos en retail y comercial. Hoy la aplico a diseñar y desarrollar productos web centrados en el usuario.',
+    lead: 'Desarrollador full stack junior especializado en UX/UI. Diseño y desarrollo productos web trabajando con IA en todo el ciclo: diseño, código, tests y revisión.',
+    write: 'Escríbeme',
+  },
+  spine: [
+    { year: '2006', label: 'Grupo KAT', detail: 'Montaje y ventas' },
+    { year: '2016', label: 'Mercadona', detail: 'Gerente de tienda' },
+    { year: '2024', label: 'Formación', detail: 'IFCD0210, UX/UI, DAW en curso' },
+    { year: '2026', label: 'Forestadent', detail: 'Disponible' },
+  ],
+  trajectory: {
+    title: 'Trayectoria',
+    sub: 'De lo más reciente a lo más antiguo. En verde azulado, la etapa de desarrollo.',
+    turn: '2024 · cambio de rumbo hacia el desarrollo',
+    education: { when: 'Ago. 2024 – actualidad', title: 'Formación en desarrollo', detail: 'DAW (en curso), IFCD0210, UX/UI e IA' },
+    jobs: [
+      {
+        id: 'forestadent',
+        era: 'dev',
+        company: 'Forestadent',
+        place: 'Madrid',
+        when: 'Oct. 2026 – Dic. 2026',
+        whenShort: 'Oct. – Dic. 2026',
+        role: 'Desarrollador full stack',
+        tag: 'prácticas',
+        bullets: [
+          'Desarrollo full stack en **Laravel, Livewire, React/Inertia y Filament** sobre una plataforma de ortodoncia en producción, una herramienta interna de gestión de proyectos con agentes de IA y las pantallas de fabricación (login de operarios con QR).',
+          'Construí el motor de un **asistente de IA con LLMs**: herramientas en paralelo con permisos, pseudonimización de datos de pacientes, servidor MCP, sandbox de código y sistema de evaluación.',
+          'Trabajo diario con Claude Code y agentes propios en todo el ciclo: diseño, código, tests automatizados y revisión de PRs. **Más de 200 commits en 2 meses.**',
+        ],
+        pdfBullets: [
+          'Desarrollo full stack en **Laravel, Livewire, React y Filament** en una plataforma de ortodoncia, una herramienta de gestión con agentes de IA y las pantallas de fabricación.',
+          'Construí el motor de un **asistente con LLMs**, con herramientas, permisos, servidor MCP y privacidad de datos.',
+          'Trabajo diario con Claude Code y agentes de IA, de la idea al código con tests. **Más de 200 commits en 2 meses.**',
+        ],
+      },
+      {
+        id: 'mercadona',
+        era: 'retail',
+        company: 'Mercadona',
+        place: 'Madrid',
+        when: 'Dic. 2016 – Ago. 2024',
+        whenShort: 'Dic. 2016 – Ago. 2024',
+        role: 'Gerente B (2021 – 2024) · Gerente A (2016 – 2021)',
+        bullets: [
+          'Responsable de tienda con un equipo de **25 personas**: apertura, cierre, planificación de tareas y optimización de procesos.',
+          'Gestión de stock, pedidos e inventario para garantizar la disponibilidad de producto.',
+          'Formación y motivación del equipo, con altos estándares de eficiencia y servicio.',
+        ],
+        pdfBullets: [
+          'Responsable de tienda con un equipo de **25 personas**: apertura, cierre, planificación y optimización de procesos.',
+          'Gestión de stock, pedidos e inventario. Formación y motivación del equipo.',
+        ],
+      },
+      {
+        id: 'kat',
+        era: 'retail',
+        company: 'Grupo KAT',
+        place: 'Madrid',
+        when: 'Jun. 2006 – Oct. 2016',
+        whenShort: 'Jun. 2006 – Oct. 2016',
+        role: 'Agente comercial · Montador-conductor',
+        bullets: [],
+        pdfBullets: [],
+        summary:
+          'Venta de mobiliario y proyectos llave en mano para oficinas, captación de PYMES y grandes cuentas. Antes, montaje y reparto a nivel nacional.',
+      },
+    ],
+  },
+  projects: {
+    title: 'Proyectos',
+    sub: 'Lo que se puede enseñar en público. Del trabajo interno en Forestadent solo cuento qué es.',
+    gallery: 'Capturas',
+    prev: 'Captura anterior',
+    next: 'Captura siguiente',
+    main: [
+      {
+        id: 'fstudio',
+        title: 'F·STUDIO by Forestadent',
+        description:
+          'Rediseño completo, de la identidad visual al código, de la web del servicio de fabricación de alineadores: bilingüe y con registro de clínicas.',
+        pdfDescription: 'Rediseño completo, de la identidad visual al código. Laravel, Livewire y Tailwind.',
+        stack: ['Laravel', 'Livewire', 'Tailwind', 'Vite'],
+        links: [{ label: 'Ver web', href: 'https://forestadent.studio/' }],
+        pdfUrl: 'forestadent.studio',
+      },
+      {
+        id: 'tostado',
+        title: 'Tostado Sánchez',
+        description:
+          'Álbum familiar privado con login: fotos, vídeos, cartas e historias, con buscador y visor a pantalla completa. Lo diseñé y desarrollé como regalo.',
+        pdfDescription: 'Álbum familiar privado con login. Vue 3, Supabase, Cloudinary y Netlify.',
+        stack: ['Vue 3', 'Supabase', 'Cloudinary', 'Tailwind', 'Netlify'],
+        links: [{ label: 'Ver código', href: 'https://github.com/Jerotsv/tostado-sanchez' }],
+        pdfUrl: 'github.com/Jerotsv/tostado-sanchez',
+      },
+    ],
+    others: [
+      { tag: 'IA', kind: 'ai', title: 'Asistente con LLMs', description: 'Motor de herramientas con permisos, MCP y privacidad de datos.' },
+      { tag: 'interno', kind: 'internal', title: 'Pantallas de fabricación', description: 'Login de operarios con QR en planta.' },
+      { tag: 'diseño', kind: 'design', title: 'Banners de producto', description: 'Piezas para el lanzamiento de novedades.' },
+    ],
+    othersPdf: 'Además, en Forestadent: asistente con LLMs, pantallas de fabricación con login por QR y banners de producto.',
+  },
+  stack: {
+    title: 'Stack',
+    sub: 'Lo que uso a diario y lo que he trabajado en formación.',
+    groups: [
+      { id: 'ux', title: 'UX/UI', items: ['Figma', 'Diseño de interfaces', 'Usabilidad', 'Accesibilidad'] },
+      { id: 'front', title: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Vue', 'Tailwind', 'HTML', 'CSS'] },
+      { id: 'back', title: 'Backend', items: ['PHP', 'Laravel', 'Livewire', 'Filament', 'Node', 'Express', 'MySQL', 'MongoDB', 'Prisma'] },
+      { id: 'ai', title: 'IA', items: ['LLMs', 'Claude Code', 'MCP', 'Agentes'] },
+      { id: 'tools', title: 'Herramientas', items: ['Git', 'GitHub', 'Docker', 'Pest', 'Postman'] },
+    ],
+  },
+  education: {
+    title: 'Formación',
+    sub: 'Formación reglada y cursos.',
+    items: [
+      { title: 'Grado Superior en Desarrollo de Aplicaciones Web', short: 'Grado Superior DAW', when: 'Sep. 2025 – actualidad', whenShort: '2025 – act.', where: 'Instituto FP Superior José Martínez', whereShort: 'FP José Martínez' },
+      { title: 'Cert. Profesional IFCD0210 Desarrollo de Aplicaciones con Tecnología Web', short: 'Cert. IFCD0210 Aplicaciones Web', when: 'Nov. 2024 – Jun. 2025', whenShort: '2024 – 2025', where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas' },
+      { title: 'Interfaces y Experiencia de Usuario (UX/UI)', short: 'Interfaces y Experiencia de Usuario', when: 'Ago. 2024 – Oct. 2024', whenShort: '2024', where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas' },
+      { title: 'Google AI Essentials', short: 'Google AI Essentials', when: 'Ene. 2025', whenShort: '2025', where: 'Coursera', whereShort: 'Coursera' },
+      { title: 'Elements of AI', short: 'Elements of AI', when: 'Ago. 2024', whenShort: '2024', where: 'Universidad de Helsinki y Reaktor', whereShort: 'Univ. de Helsinki' },
+    ],
+  },
+  footer: { title: 'Hablemos', availability: 'Madrid · disponible para incorporación' },
+  pdf: { experience: 'Experiencia', projects: 'Proyectos', stack: 'Stack', education: 'Formación', webVersion: 'Versión web con más detalle en' },
+}
+
+const en: Content = {
+  meta: { title: 'Jerónimo Tostado · Junior Full Stack Developer', htmlLang: 'en' },
+  nav: {
+    trajectory: 'Career',
+    projects: 'Projects',
+    stack: 'Stack',
+    contact: 'Contact',
+    download: 'Download CV',
+    downloadShort: 'CV',
+    langLabel: 'Change language',
+  },
+  hero: {
+    role: 'Junior Full Stack Developer · UX/UI',
+    status: 'Available to start · Madrid',
+    quote:
+      '15 years leading teams, managing resources and optimising processes in retail and sales. Today I apply that to designing and building user-centred web products.',
+    lead: 'Junior full stack developer specialised in UX/UI. I design and build web products working with AI across the whole cycle: design, code, tests and review.',
+    write: 'Email me',
+  },
+  spine: [
+    { year: '2006', label: 'Grupo KAT', detail: 'Installation and sales' },
+    { year: '2016', label: 'Mercadona', detail: 'Store manager' },
+    { year: '2024', label: 'Training', detail: 'IFCD0210, UX/UI, web dev degree' },
+    { year: '2026', label: 'Forestadent', detail: 'Available' },
+  ],
+  trajectory: {
+    title: 'Career',
+    sub: 'Most recent first. Teal marks the development years.',
+    turn: '2024 · switched careers to software development',
+    education: { when: 'Aug. 2024 – present', title: 'Development training', detail: 'Web development degree (in progress), IFCD0210, UX/UI and AI' },
+    jobs: [
+      {
+        id: 'forestadent',
+        era: 'dev',
+        company: 'Forestadent',
+        place: 'Madrid',
+        when: 'Oct. 2026 – Dec. 2026',
+        whenShort: 'Oct. – Dec. 2026',
+        role: 'Full stack developer',
+        tag: 'internship',
+        bullets: [
+          'Full stack development with **Laravel, Livewire, React/Inertia and Filament** on an orthodontics platform in production, an internal project management tool with AI agents, and the manufacturing screens (operator login via QR).',
+          'Built the engine of an **AI assistant powered by LLMs**: parallel tools with permissions, pseudonymisation of patient data, an MCP server, a code sandbox and an evaluation system.',
+          'Daily work with Claude Code and in-house agents across the whole cycle: design, code, automated tests and PR review. **Over 200 commits in 2 months.**',
+        ],
+        pdfBullets: [
+          'Full stack development with **Laravel, Livewire, React and Filament** on an orthodontics platform, a management tool with AI agents and the manufacturing screens.',
+          'Built the engine of an **LLM-powered assistant**, with tools, permissions, an MCP server and data privacy.',
+          'Daily work with Claude Code and AI agents, from idea to tested code. **Over 200 commits in 2 months.**',
+        ],
+      },
+      {
+        id: 'mercadona',
+        era: 'retail',
+        company: 'Mercadona',
+        place: 'Madrid',
+        when: 'Dec. 2016 – Aug. 2024',
+        whenShort: 'Dec. 2016 – Aug. 2024',
+        role: 'Store Manager B (2021 – 2024) · Store Manager A (2016 – 2021)',
+        bullets: [
+          'Ran a store with a team of **25 people**: opening, closing, task planning and process optimisation.',
+          'Stock, ordering and inventory management to keep products available.',
+          'Trained and motivated the team, keeping high standards of efficiency and service.',
+        ],
+        pdfBullets: [
+          'Ran a store with a team of **25 people**: opening, closing, planning and process optimisation.',
+          'Stock, ordering and inventory management. Team training and motivation.',
+        ],
+      },
+      {
+        id: 'kat',
+        era: 'retail',
+        company: 'Grupo KAT',
+        place: 'Madrid',
+        when: 'Jun. 2006 – Oct. 2016',
+        whenShort: 'Jun. 2006 – Oct. 2016',
+        role: 'Sales agent · Installer and driver',
+        bullets: [],
+        pdfBullets: [],
+        summary:
+          'Sold office furniture and turnkey office projects, winning SMEs and key accounts. Earlier, furniture installation and nationwide delivery.',
+      },
+    ],
+  },
+  projects: {
+    title: 'Projects',
+    sub: 'What can be shown in public. For internal work at Forestadent I only say what it is.',
+    gallery: 'Screenshots',
+    prev: 'Previous screenshot',
+    next: 'Next screenshot',
+    main: [
+      {
+        id: 'fstudio',
+        title: 'F·STUDIO by Forestadent',
+        description:
+          'Full redesign, from visual identity to code, of the website for an aligner manufacturing service: bilingual, with clinic sign-up.',
+        pdfDescription: 'Full redesign, from visual identity to code. Laravel, Livewire and Tailwind.',
+        stack: ['Laravel', 'Livewire', 'Tailwind', 'Vite'],
+        links: [{ label: 'Visit site', href: 'https://forestadent.studio/' }],
+        pdfUrl: 'forestadent.studio',
+      },
+      {
+        id: 'tostado',
+        title: 'Tostado Sánchez',
+        description:
+          'Private family album behind a login: photos, videos, letters and stories, with search and a full-screen viewer. I designed and built it as a gift.',
+        pdfDescription: 'Private family album behind a login. Vue 3, Supabase, Cloudinary and Netlify.',
+        stack: ['Vue 3', 'Supabase', 'Cloudinary', 'Tailwind', 'Netlify'],
+        links: [{ label: 'View code', href: 'https://github.com/Jerotsv/tostado-sanchez' }],
+        pdfUrl: 'github.com/Jerotsv/tostado-sanchez',
+      },
+    ],
+    others: [
+      { tag: 'AI', kind: 'ai', title: 'LLM assistant', description: 'Tool engine with permissions, MCP and data privacy.' },
+      { tag: 'internal', kind: 'internal', title: 'Manufacturing screens', description: 'Operator login via QR on the factory floor.' },
+      { tag: 'design', kind: 'design', title: 'Product banners', description: 'Artwork for new product launches.' },
+    ],
+    othersPdf: 'Also at Forestadent: LLM assistant, manufacturing screens with QR login and product banners.',
+  },
+  stack: {
+    title: 'Stack',
+    sub: 'What I use every day and what I have worked with in training.',
+    groups: [
+      { id: 'ux', title: 'UX/UI', items: ['Figma', 'Interface design', 'Usability', 'Accessibility'] },
+      { id: 'front', title: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Vue', 'Tailwind', 'HTML', 'CSS'] },
+      { id: 'back', title: 'Backend', items: ['PHP', 'Laravel', 'Livewire', 'Filament', 'Node', 'Express', 'MySQL', 'MongoDB', 'Prisma'] },
+      { id: 'ai', title: 'AI', items: ['LLMs', 'Claude Code', 'MCP', 'Agents'] },
+      { id: 'tools', title: 'Tools', items: ['Git', 'GitHub', 'Docker', 'Pest', 'Postman'] },
+    ],
+  },
+  education: {
+    title: 'Education',
+    sub: 'Formal education and courses.',
+    items: [
+      { title: 'Higher Vocational Degree in Web Application Development (DAW)', short: 'Web Application Development degree', when: 'Sep. 2025 – present', whenShort: '2025 – now', where: 'Instituto FP Superior José Martínez', whereShort: 'FP José Martínez' },
+      { title: 'Professional Certificate IFCD0210 Web Application Development', short: 'IFCD0210 Web Applications cert.', when: 'Nov. 2024 – Jun. 2025', whenShort: '2024 – 2025', where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas' },
+      { title: 'User Interfaces and User Experience (UX/UI)', short: 'UX/UI design course', when: 'Aug. 2024 – Oct. 2024', whenShort: '2024', where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas' },
+      { title: 'Google AI Essentials', short: 'Google AI Essentials', when: 'Jan. 2025', whenShort: '2025', where: 'Coursera', whereShort: 'Coursera' },
+      { title: 'Elements of AI', short: 'Elements of AI', when: 'Aug. 2024', whenShort: '2024', where: 'University of Helsinki and Reaktor', whereShort: 'Univ. of Helsinki' },
+    ],
+  },
+  footer: { title: "Let's talk", availability: 'Madrid · available to start' },
+  pdf: { experience: 'Experience', projects: 'Projects', stack: 'Stack', education: 'Education', webVersion: 'More detail on the web version at' },
+}
+
+export const content: Record<Lang, Content> = { es, en }
+
+export const pdfHref = (lang: Lang) => `/cv-${lang}.pdf`

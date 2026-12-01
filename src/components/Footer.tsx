@@ -1,0 +1,19 @@
+import { contact, type Content } from '../content'
+import { btnGhost, btnPrimary } from './ui'
+
+export function Footer({ t }: { t: Content }) {
+  return (
+    <footer id="contacto" className="border-t border-line pb-16 pt-12 md:pb-20 md:pt-14">
+      <div className="mx-auto max-w-[1040px] px-6">
+        <h2 className="mb-5 text-[28px] font-bold tracking-tight md:text-[30px]">{t.footer.title}</h2>
+        <div className="flex flex-wrap gap-2.5">
+          <a href={`mailto:${contact.email}`} className={btnPrimary}>{contact.email}</a>
+          <a href={contact.phoneHref} className={btnGhost}>{contact.phone}</a>
+          <a href={contact.linkedin} target="_blank" rel="noopener" className={btnGhost}>LinkedIn</a>
+          <a href={contact.github} target="_blank" rel="noopener" className={btnGhost}>GitHub</a>
+        </div>
+        <p className="mt-6 text-mute">{t.footer.availability}</p>
+      </div>
+    </footer>
+  )
+}

@@ -1,0 +1,7 @@
+# La web lleva <meta name="robots" content="noindex">. No se bloquea aquí
+# porque, si se bloquea el rastreo, los buscadores no llegan a leer ese noindex.
+# Los PDF no admiten meta tags, así que se bloquean directamente.
+User-agent: *
+Disallow: /cv-es.pdf
+Disallow: /cv-en.pdf
+Disallow: /cv.html
