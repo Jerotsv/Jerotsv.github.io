@@ -2,8 +2,8 @@ import { useCallback, useLayoutEffect, useRef, useState, type KeyboardEvent, typ
 import type { Content } from '../content'
 
 /**
- * Línea del tiempo de la cabecera: barra gris (retail) y turquesa (desarrollo) con un tirador
- * que se arrastra entre etapas y se ajusta a la más cercana al soltarlo. También se puede pulsar
+ * Línea del tiempo de la cabecera: barra gris con un círculo turquesa por etapa. El tirador
+ * (círculo relleno) se arrastra entre etapas y se ajusta a la más cercana al soltarlo. También se puede pulsar
  * un punto o un nombre, y usar el teclado sobre el tirador (flechas, Inicio, Fin).
  */
 export function Journey({ t }: { t: Content }) {
@@ -18,10 +18,8 @@ export function Journey({ t }: { t: Content }) {
   const markerRefs = useRef<(HTMLSpanElement | null)[]>([])
 
   const stage = stages[active]
-  const firstDev = stages.findIndex((s) => s.era === 'dev')
   // Puntos repartidos de extremo a extremo: el primero al inicio de la línea, el último al final.
   const pos = (i: number) => `${(i / last) * 100}%`
-  const split = pos(firstDev)
 
   // Posición horizontal (px) del centro de cada punto dentro de la pista.
   const measure = useCallback(() => {
@@ -83,7 +81,6 @@ export function Journey({ t }: { t: Content }) {
 
   const handleX = dragX ?? xs[active]
   const dragging = dragX !== null
-  const dev = stage.era === 'dev'
 
   return (
     <div className="mt-11 rounded-[14px] border border-line bg-ink-900 px-4 pb-5 pt-3 sm:px-6">
@@ -100,8 +97,7 @@ export function Journey({ t }: { t: Content }) {
         <div className="relative mx-[11px] h-[22px]">
           <div
             aria-hidden="true"
-            className="absolute inset-x-0 top-[9px] h-1 rounded-full"
-            style={{ background: `linear-gradient(90deg, var(--color-retail) 0 ${split}, var(--color-teal) ${split} 100%)` }}
+            className="absolute inset-x-0 top-[9px] h-1 rounded-full bg-retail"
           />
           {stages.map((s, i) => (
             <span
@@ -111,9 +107,7 @@ export function Journey({ t }: { t: Content }) {
               }}
               aria-hidden="true"
               style={{ left: pos(i) }}
-              className={`absolute top-[3px] block size-4 -translate-x-1/2 rounded-full border-[3px] bg-ink-900 ${
-                s.era === 'dev' ? 'border-teal' : 'border-retail'
-              }`}
+              className="absolute top-[3px] block size-4 -translate-x-1/2 rounded-full border-[3px] border-teal bg-ink-900"
             />
           ))}
         </div>
@@ -129,9 +123,7 @@ export function Journey({ t }: { t: Content }) {
           aria-valuenow={active}
           aria-valuetext={`${stage.label}, ${stage.range}`}
           onKeyDown={onKeyDown}
-          className={`absolute top-[11px] size-[26px] -translate-x-1/2 rounded-full ${
-            dev ? 'bg-teal shadow-[0_0_0_7px_rgb(121_199_195/.22)]' : 'bg-retail shadow-[0_0_0_7px_rgb(108_127_143/.3)]'
-          } ${dragging ? 'scale-110 cursor-grabbing' : 'cursor-grab transition-[left,transform] duration-300 ease-out motion-reduce:transition-none'} ${
+          className={`absolute top-[14px] size-5 -translate-x-1/2 rounded-full bg-teal shadow-[0_0_0_6px_rgb(121_199_195/.22)] ${dragging ? 'scale-110 cursor-grabbing' : 'cursor-grab transition-[left,transform] duration-300 ease-out motion-reduce:transition-none'} ${
             xs.length ? 'opacity-100' : 'opacity-0'
           }`}
           style={{ left: handleX ?? 0 }}
@@ -142,7 +134,6 @@ export function Journey({ t }: { t: Content }) {
       <div className="relative mx-[11px] h-6 sm:h-11">
         {stages.map((s, i) => {
           const selected = i === active
-          const isDev = s.era === 'dev'
           // El primero se alinea a la izquierda, el último a la derecha y los demás centrados en su punto.
           const align = i === 0 ? '-ml-[11px] items-start text-left' : i === last ? '-translate-x-[calc(100%-11px)] items-end text-right' : '-translate-x-1/2 items-center text-center'
           return (
@@ -154,7 +145,7 @@ export function Journey({ t }: { t: Content }) {
               style={{ left: pos(i) }}
               className={`group absolute top-0 flex flex-col whitespace-nowrap ${align}`}
             >
-              <span className={`text-[13px] ${isDev ? 'text-teal' : 'text-mute'} ${selected ? 'max-sm:font-semibold' : ''}`}>
+              <span className={`text-[13px] text-mute ${selected ? 'max-sm:font-semibold max-sm:text-fg' : ''}`}>
                 <span className="sm:hidden">{s.year}</span>
                 <span className="hidden sm:inline">{s.range}</span>
               </span>
@@ -177,13 +168,13 @@ export function Journey({ t }: { t: Content }) {
         aria-label={`${stage.label}, ${stage.range}`}
         className="mt-5 animate-[stage-in_.25s_ease-out] rounded-xl border border-line bg-ink-800/60 px-4 py-4 motion-reduce:animate-none sm:px-5"
       >
-        <p className={`mb-1 text-[13px] sm:hidden ${dev ? 'text-teal' : 'text-mute'}`}>
+        <p className="mb-1 text-[13px] text-mute sm:hidden">
           {stage.label} · {stage.range}
         </p>
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-[17px] font-semibold">
             {stage.role}
-            <span className={`ml-2 text-[15px] font-normal ${dev ? 'text-teal' : 'text-mute'}`}>· {stage.duration}</span>
+            <span className="ml-2 text-[15px] font-normal text-mute">· {stage.duration}</span>
           </p>
           <a href={`#${stage.target}`} className="inline-flex items-center gap-1 text-[15px] text-teal underline-offset-4 hover:underline">
             {t.journey.cta}
