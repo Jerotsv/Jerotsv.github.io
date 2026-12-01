@@ -43,13 +43,14 @@ export function CvPage({ t }: { t: Content }) {
       </header>
 
       <div className="body">
-        <div>
+        <div className="col-main">
           <h2>{t.pdf.experience}</h2>
           {t.trajectory.jobs.map((job, i) => (
             <CvJob key={job.id} job={job} last={i === t.trajectory.jobs.length - 1} />
           ))}
 
-          <h2 className="next">{t.pdf.projects}</h2>
+          <div className="push">
+          <h2>{t.pdf.projects}</h2>
           <div className="proj">
             {t.projects.main.map((p) => (
               <div key={p.id}>
@@ -59,6 +60,7 @@ export function CvPage({ t }: { t: Content }) {
               </div>
             ))}
             <div className="wide">{t.projects.othersPdf}</div>
+          </div>
           </div>
         </div>
 

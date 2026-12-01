@@ -33,25 +33,29 @@ h1 { font-size: 28pt; line-height: .95; font-weight: 800; letter-spacing: -.03em
 .yrs div:nth-child(n+3) b { color: var(--tl); }
 .yrs div:last-child { text-align: right; }
 
-.body { flex: 1; display: grid; grid-template-columns: 1fr 58mm; gap: 9mm; padding: 8mm 14mm 10mm; color: var(--txt); }
+.body { flex: 1; display: grid; grid-template-columns: 1fr 58mm; align-content: start; gap: 9mm; padding: 8mm 14mm 10mm; color: var(--txt); }
 h2 { font-size: 11.5pt; font-weight: 700; letter-spacing: -.01em; padding-bottom: 1.5mm; border-bottom: 1.5px solid var(--txt); margin-bottom: 3.5mm; }
 h2.next { margin-top: 6mm; }
-.job { position: relative; padding-left: 5mm; margin-bottom: 4mm; }
+/* Columna principal: Proyectos se apoya abajo para que termine a la altura de la columna derecha. */
+.col-main { display: flex; flex-direction: column; }
+.col-main .push { margin-top: auto; padding-top: 7mm; }
+.job { position: relative; padding-left: 5mm; margin-bottom: 6.5mm; }
+.job.last { margin-bottom: 0; }
 .job::before { content: ""; position: absolute; left: 0; top: 1.6mm; width: 2.2mm; height: 2.2mm; border-radius: 50%; border: 1.4px solid var(--ret); background: #fff; z-index: 1; }
 .job.dev::before { background: var(--tld); border-color: var(--tld); }
-.job::after { content: ""; position: absolute; left: 1mm; top: 4.4mm; bottom: -4mm; width: 1px; background: var(--rule); }
+.job::after { content: ""; position: absolute; left: 1mm; top: 4.4mm; bottom: -6.5mm; width: 1px; background: var(--rule); }
 .job.last::after { display: none; }
 .job .t { display: flex; justify-content: space-between; gap: 4mm; font-size: 10pt; }
 .job .t b { font-weight: 700; }
 .job .t span { font-size: 8pt; color: var(--txt2); white-space: nowrap; }
-.job .p { font-size: 8.6pt; color: var(--txt2); margin: .3mm 0 1mm; }
+.job .p { font-size: 8.6pt; color: var(--txt2); margin: .5mm 0 2mm; }
 .job.dev .p { color: var(--tld); }
 .tag { font-size: 7pt; color: var(--ambd); border: 1px solid #e9c58f; border-radius: 3px; padding: 0 1.2mm; margin-left: 1.5mm; }
 ul { margin-left: 3.6mm; }
-li, .job p { font-size: 8.3pt; line-height: 1.45; color: var(--txt2); margin-bottom: .6mm; }
+li, .job p { font-size: 8.3pt; line-height: 1.55; color: var(--txt2); margin-bottom: 1.4mm; }
 li strong { color: var(--txt); font-weight: 500; }
-.proj { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
-.proj > div { border: 1px solid var(--rule); border-radius: 2mm; padding: 2.6mm 3mm; }
+.proj { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
+.proj > div { border: 1px solid var(--rule); border-radius: 2mm; padding: 3.4mm 3.6mm; }
 .proj b { font-size: 9pt; display: block; }
 .proj p { font-size: 7.8pt; line-height: 1.4; color: var(--txt2); margin-top: .6mm; }
 .proj .u { font-size: 7.5pt; color: var(--tld); margin-top: 1mm; display: block; }
