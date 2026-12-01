@@ -102,7 +102,7 @@ const es: Content = {
     title: 'Trayectoria',
     sub: 'De lo más reciente a lo más antiguo. En verde azulado, la etapa de desarrollo.',
     turn: '2024 · cambio de rumbo hacia el desarrollo',
-    education: { when: 'Ago. 2024 – actualidad', title: 'Formación en desarrollo', detail: 'DAW (en curso), IFCD0210, UX/UI e IA' },
+    education: { when: 'Sep. 2025 – actualidad', title: 'Grado Superior DAW', detail: 'Desarrollo de Aplicaciones Web · en curso' },
     jobs: [
       {
         id: 'forestadent',
@@ -281,7 +281,7 @@ const en: Content = {
     title: 'Career',
     sub: 'Most recent first. Teal marks the development years.',
     turn: '2024 · switched careers to software development',
-    education: { when: 'Aug. 2024 – present', title: 'Development training', detail: 'Web development degree (in progress), IFCD0210, UX/UI and AI' },
+    education: { when: 'Sep. 2025 – present', title: 'Web Application Development degree (DAW)', detail: 'Higher vocational degree · in progress' },
     jobs: [
       {
         id: 'forestadent',
