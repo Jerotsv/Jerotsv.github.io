@@ -12,7 +12,6 @@ export function Footer({ t }: { t: Content }) {
           <a href={contact.linkedin} target="_blank" rel="noopener" className={btnGhost}>LinkedIn</a>
           <a href={contact.github} target="_blank" rel="noopener" className={btnGhost}>GitHub</a>
         </div>
-        <p className="mt-6 text-mute">{t.footer.availability}</p>
       </div>
     </footer>
   )

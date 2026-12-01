@@ -13,7 +13,6 @@ export function CvPage({ t }: { t: Content }) {
             <div>
               <h1>Jerónimo Tostado</h1>
               <div className="role">{t.hero.role}</div>
-              <div className="status">{t.hero.status}</div>
             </div>
           </div>
           <div className="contact">

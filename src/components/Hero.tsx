@@ -20,10 +20,6 @@ export function Hero({ t, lang }: { t: Content; lang: Lang }) {
           <div>
             <h1 className="text-[clamp(40px,7vw,72px)] font-extrabold leading-[.95] tracking-[-.035em]">Jerónimo Tostado</h1>
             <p className="mt-2 text-[clamp(17px,2.2vw,21px)] text-teal">{t.hero.role}</p>
-            <p className="mt-2.5 inline-flex items-center gap-2 text-sm text-mute">
-              <span className="size-2 rounded-full bg-teal shadow-[0_0_0_4px_rgb(121_199_195/.18)]" aria-hidden="true" />
-              {t.hero.status}
-            </p>
           </div>
         </div>
 

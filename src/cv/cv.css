@@ -20,7 +20,6 @@ body { font-family: "Bricolage Grotesque Variable", sans-serif; -webkit-print-co
 .ph { width: 22mm; height: 22mm; border-radius: 50%; border: 2px solid var(--tl); object-fit: cover; flex: none; }
 h1 { font-size: 28pt; line-height: .95; font-weight: 800; letter-spacing: -.03em; }
 .role { color: var(--tl); font-size: 12pt; margin-top: 2mm; }
-.status { font-size: 8.5pt; color: var(--mute); margin-top: 1mm; }
 .contact { font-size: 8.5pt; line-height: 1.65; color: var(--mute); text-align: right; }
 .contact b { color: var(--ink); font-weight: 500; }
 .quote { font-family: Newsreader, serif; font-style: italic; font-size: 11.5pt; line-height: 1.35; margin: 6mm 0 1.5mm; }
