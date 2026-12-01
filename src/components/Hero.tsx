@@ -3,6 +3,7 @@ import { contact, pdfFileName, pdfHref, type Content, type Lang } from '../conte
 import { track } from '../lib/analytics'
 import { ContactButton } from './ContactButton'
 import { Journey } from './Journey'
+import { GitHubIcon, LinkedInIcon } from './icons'
 import { DownloadIcon, btnGhost, btnPrimary } from './ui'
 
 export function Hero({ t, lang }: { t: Content; lang: Lang }) {
@@ -31,8 +32,14 @@ export function Hero({ t, lang }: { t: Content; lang: Lang }) {
             <DownloadIcon />
             {t.nav.download}
           </a>
-          <a href={contact.linkedin} target="_blank" rel="noopener" className={btnGhost}>LinkedIn</a>
-          <a href={contact.github} target="_blank" rel="noopener" className={btnGhost}>GitHub</a>
+          <a href={contact.linkedin} target="_blank" rel="noopener" className={btnGhost}>
+            <LinkedInIcon />
+            LinkedIn
+          </a>
+          <a href={contact.github} target="_blank" rel="noopener" className={btnGhost}>
+            <GitHubIcon />
+            GitHub
+          </a>
           <ContactButton t={t} />
         </div>
 

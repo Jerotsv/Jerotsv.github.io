@@ -1,6 +1,7 @@
 import foto from '../assets/foto.jpg'
 import { contact, type Content, type Job } from '../content'
 import { Rich } from '../lib/rich'
+import { GitHubIcon, LinkedInIcon, MailIcon } from '../components/icons'
 
 /** Hoja A4 que Playwright imprime como PDF. Medidas en mm/pt para que sea exacta. */
 export function CvPage({ t }: { t: Content }) {
@@ -15,17 +16,30 @@ export function CvPage({ t }: { t: Content }) {
               <div className="role">{t.hero.role}</div>
             </div>
           </div>
-          <div className="contact">
-            <b>{contact.email}</b>
-            <br />
-            {contact.phone}
-            <br />
-            {contact.linkedinLabel}
-            <br />
-            {contact.githubLabel}
-            <br />
-            {contact.site}
-          </div>
+          {/* Enlaces reales: en el PDF se pueden pulsar */}
+          <ul className="contact">
+            <li>
+              <a href={`mailto:${contact.email}`}>
+                <b>{contact.email}</b>
+                <MailIcon className="ic" />
+              </a>
+            </li>
+            <li>
+              <a href={contact.linkedin}>
+                {contact.linkedinLabel}
+                <LinkedInIcon className="ic" />
+              </a>
+            </li>
+            <li>
+              <a href={contact.github}>
+                {contact.githubLabel}
+                <GitHubIcon className="ic" />
+              </a>
+            </li>
+            <li>
+              <a href={`https://${contact.site}`}>{contact.site}</a>
+            </li>
+          </ul>
         </div>
         <p className="quote">{t.hero.quote}</p>
         <p className="lead">{t.hero.lead}</p>

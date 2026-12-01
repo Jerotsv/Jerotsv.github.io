@@ -22,6 +22,10 @@ h1 { font-size: 28pt; line-height: .95; font-weight: 800; letter-spacing: -.03em
 .role { color: var(--tl); font-size: 12pt; margin-top: 2mm; }
 .contact { font-size: 8.5pt; line-height: 1.65; color: var(--mute); text-align: right; }
 .contact b { color: var(--ink); font-weight: 500; }
+.contact { list-style: none; margin: 0; }
+.contact li { font-size: 8.5pt; line-height: 1.65; color: var(--mute); margin: 0; }
+.contact a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 1.6mm; }
+.contact .ic { width: 3mm; height: 3mm; color: var(--tl); flex: none; }
 .quote { font-family: Newsreader, serif; font-style: italic; font-size: 11.5pt; line-height: 1.35; margin: 6mm 0 1.6mm; }
 .lead { font-size: 9pt; line-height: 1.5; color: var(--mute); max-width: 165mm; }
 

@@ -1,4 +1,5 @@
 import { contact, type Content } from '../content'
+import { GitHubIcon, LinkedInIcon, MailIcon } from './icons'
 import { btnGhost, btnPrimary } from './ui'
 
 export function Footer({ t }: { t: Content }) {
@@ -7,10 +8,18 @@ export function Footer({ t }: { t: Content }) {
       <div className="mx-auto max-w-[1040px] px-6">
         <h2 className="mb-5 text-[28px] font-bold tracking-tight md:text-[30px]">{t.footer.title}</h2>
         <div className="flex flex-wrap gap-2.5">
-          <a href={`mailto:${contact.email}`} className={btnPrimary}>{contact.email}</a>
-          <a href={contact.phoneHref} className={btnGhost}>{contact.phone}</a>
-          <a href={contact.linkedin} target="_blank" rel="noopener" className={btnGhost}>LinkedIn</a>
-          <a href={contact.github} target="_blank" rel="noopener" className={btnGhost}>GitHub</a>
+          <a href={`mailto:${contact.email}`} className={btnPrimary}>
+            <MailIcon />
+            {contact.email}
+          </a>
+          <a href={contact.linkedin} target="_blank" rel="noopener" className={btnGhost}>
+            <LinkedInIcon />
+            LinkedIn
+          </a>
+          <a href={contact.github} target="_blank" rel="noopener" className={btnGhost}>
+            <GitHubIcon />
+            GitHub
+          </a>
         </div>
       </div>
     </footer>
