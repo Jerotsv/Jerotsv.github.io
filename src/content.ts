@@ -88,7 +88,7 @@ const es: Content = {
     role: 'Full Stack Developer Junior · UX/UI',
     status: 'Disponible para incorporación · Madrid',
     quote:
-      '15 años liderando equipos, gestionando recursos y optimizando procesos en retail y comercial. Hoy la aplico a diseñar y desarrollar productos web centrados en el usuario.',
+      '15 años liderando equipos, gestionando recursos y optimizando procesos en retail y comercial. Hoy aplico esa experiencia a diseñar y desarrollar productos web centrados en el usuario.',
     lead: 'Desarrollador full stack junior especializado en UX/UI. Diseño y desarrollo productos web trabajando con IA en todo el ciclo: diseño, código, tests y revisión.',
     write: 'Escríbeme',
   },
@@ -274,7 +274,7 @@ const en: Content = {
     role: 'Junior Full Stack Developer · UX/UI',
     status: 'Available to start · Madrid',
     quote:
-      '15 years leading teams, managing resources and optimising processes in retail and sales. Today I apply that to designing and building user-centred web products.',
+      '15 years leading teams, managing resources and optimising processes in retail and sales. Today I apply that experience to designing and building user-centred web products.',
     lead: 'Junior full stack developer specialised in UX/UI. I design and build web products working with AI across the whole cycle: design, code, tests and review.',
     write: 'Email me',
   },
