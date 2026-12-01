@@ -65,9 +65,9 @@ export interface Content {
   hero: { role: string; status: string; quote: string; lead: string; write: string }
   spine: { year: string; label: string; detail: string }[]
   trajectory: { title: string; jobs: Job[]; education: { when: string; title: string; detail: string; items: string[] } }
-  projects: { title: string; sub: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
-  stack: { title: string; sub: string; groups: { id: string; title: string; items: string[] }[] }
-  education: { title: string; sub: string; current: string; degrees: string; courses: string; items: EducationItem[] }
+  projects: { title: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
+  stack: { title: string; groups: { id: string; title: string; items: string[] }[] }
+  education: { title: string; current: string; degrees: string; courses: string; items: EducationItem[] }
   footer: { title: string; availability: string }
   pdf: { experience: string; projects: string; stack: string; education: string; webVersion: string }
 }
@@ -166,7 +166,6 @@ const es: Content = {
   },
   projects: {
     title: 'Proyectos',
-    sub: 'Lo que se puede enseñar en público. Del trabajo interno en Forestadent solo cuento qué es.',
     gallery: 'Capturas',
     prev: 'Captura anterior',
     next: 'Captura siguiente',
@@ -201,7 +200,6 @@ const es: Content = {
   },
   stack: {
     title: 'Stack',
-    sub: 'Lo que uso a diario y lo que he trabajado en formación.',
     groups: [
       { id: 'ux', title: 'UX/UI', items: ['Figma', 'Diseño de interfaces', 'Usabilidad', 'Accesibilidad'] },
       { id: 'front', title: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Vue', 'Tailwind', 'HTML', 'CSS'] },
@@ -212,7 +210,6 @@ const es: Content = {
   },
   education: {
     title: 'Formación',
-    sub: 'Formación reglada y cursos, de lo más reciente a lo más antiguo.',
     current: 'en curso',
     degrees: 'Formación reglada',
     courses: 'Cursos',
@@ -352,7 +349,6 @@ const en: Content = {
   },
   projects: {
     title: 'Projects',
-    sub: 'What can be shown in public. For internal work at Forestadent I only say what it is.',
     gallery: 'Screenshots',
     prev: 'Previous screenshot',
     next: 'Next screenshot',
@@ -387,7 +383,6 @@ const en: Content = {
   },
   stack: {
     title: 'Stack',
-    sub: 'What I use every day and what I have worked with in training.',
     groups: [
       { id: 'ux', title: 'UX/UI', items: ['Figma', 'Interface design', 'Usability', 'Accessibility'] },
       { id: 'front', title: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Vue', 'Tailwind', 'HTML', 'CSS'] },
@@ -398,7 +393,6 @@ const en: Content = {
   },
   education: {
     title: 'Education',
-    sub: 'Formal education and courses, most recent first.',
     current: 'in progress',
     degrees: 'Formal education',
     courses: 'Courses',

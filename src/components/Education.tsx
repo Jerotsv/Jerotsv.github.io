@@ -6,7 +6,7 @@ export function Education({ t }: { t: Content }) {
   const courses = t.education.items.filter((e) => e.kind === 'course')
 
   return (
-    <Section id="formacion" title={t.education.title} sub={t.education.sub}>
+    <Section id="formacion" title={t.education.title}>
       <h3 className="mb-3 text-sm font-medium text-mute">{t.education.degrees}</h3>
       <div className="grid gap-3.5 md:grid-cols-2">
         {degrees.map((e) => (

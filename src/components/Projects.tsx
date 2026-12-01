@@ -17,7 +17,7 @@ const shots = {
 
 export function Projects({ t }: { t: Content }) {
   return (
-    <Section id="proyectos" title={t.projects.title} sub={t.projects.sub}>
+    <Section id="proyectos" title={t.projects.title}>
       <div className="grid gap-3.5 md:grid-cols-2">
         {t.projects.main.map((p) => (
           <ProjectCard key={p.id} project={p} t={t} />

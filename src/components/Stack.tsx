@@ -3,7 +3,7 @@ import { Chip, Section } from './ui'
 
 export function Stack({ t }: { t: Content }) {
   return (
-    <Section id="stack" title={t.stack.title} sub={t.stack.sub}>
+    <Section id="stack" title={t.stack.title}>
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3">
         {t.stack.groups.map((g) => {
           const ux = g.id === 'ux'
