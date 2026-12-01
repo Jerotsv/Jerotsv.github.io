@@ -27,7 +27,7 @@ function EduCard({ item, t, large = false }: { item: EducationItem; t: Content; 
   return (
     <article
       className={`flex flex-col gap-2 rounded-[14px] border p-5 ${
-        item.current ? 'border-teal-deep bg-ink-900' : 'border-line'
+        item.current ? 'border-teal-deep' : 'border-line'
       }`}
     >
       <p className="flex flex-wrap items-center gap-2 text-[13.5px] text-mute">
