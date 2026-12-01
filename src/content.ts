@@ -64,7 +64,7 @@ export interface Content {
   nav: { trajectory: string; projects: string; stack: string; education: string; contact: string; download: string; downloadShort: string; langLabel: string }
   hero: { role: string; status: string; quote: string; lead: string; write: string }
   spine: { year: string; label: string; detail: string }[]
-  trajectory: { title: string; sub: string; jobs: Job[]; education: { when: string; title: string; detail: string } }
+  trajectory: { title: string; sub: string; jobs: Job[]; education: { when: string; title: string; detail: string; items: string[] } }
   projects: { title: string; sub: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
   stack: { title: string; sub: string; groups: { id: string; title: string; items: string[] }[] }
   education: { title: string; sub: string; current: string; degrees: string; courses: string; items: EducationItem[] }
@@ -101,7 +101,16 @@ const es: Content = {
   trajectory: {
     title: 'Trayectoria',
     sub: 'De lo más reciente a lo más antiguo. En verde azulado, la etapa de desarrollo.',
-    education: { when: 'Sep. 2025 – actualidad', title: 'Grado Superior DAW', detail: 'Desarrollo de Aplicaciones Web · en curso' },
+    education: {
+      when: 'Sep. 2024 – actualidad · Madrid',
+      title: 'Formación en desarrollo',
+      detail: 'Desarrollo web y UX/UI',
+      items: [
+        '**Grado Superior en Desarrollo de Aplicaciones Web (DAW)** · Sep. 2025 – actualidad, en curso',
+        '**Cert. Profesional IFCD0210 Desarrollo de Aplicaciones con Tecnología Web** · Nov. 2024 – Jun. 2025',
+        '**Interfaces y Experiencia de Usuario (UX/UI)** · Ago. 2024 – Oct. 2024',
+      ],
+    },
     jobs: [
       {
         id: 'forestadent',
@@ -279,7 +288,16 @@ const en: Content = {
   trajectory: {
     title: 'Career',
     sub: 'Most recent first. Teal marks the development years.',
-    education: { when: 'Sep. 2025 – present', title: 'Web Application Development degree (DAW)', detail: 'Higher vocational degree · in progress' },
+    education: {
+      when: 'Sep. 2024 – present · Madrid',
+      title: 'Development training',
+      detail: 'Web development and UX/UI',
+      items: [
+        '**Higher Vocational Degree in Web Application Development (DAW)** · Sep. 2025 – present, in progress',
+        '**Professional Certificate IFCD0210 Web Application Development** · Nov. 2024 – Jun. 2025',
+        '**User Interfaces and User Experience (UX/UI)** · Aug. 2024 – Oct. 2024',
+      ],
+    },
     jobs: [
       {
         id: 'forestadent',

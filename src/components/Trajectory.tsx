@@ -14,6 +14,13 @@ export function Trajectory({ t }: { t: Content }) {
           <p className="text-[13.5px] text-mute">{edu.when}</p>
           <h3 className="mt-0.5 text-[21px] font-bold">{edu.title}</h3>
           <p className="text-[15px] text-teal">{edu.detail}</p>
+          <ul className="ml-[18px] mt-2.5 max-w-[70ch] list-disc space-y-1.5 text-mute marker:text-line">
+            {edu.items.map((item) => (
+              <li key={item}>
+                <Rich text={item} strongClass="font-medium text-fg" />
+              </li>
+            ))}
+          </ul>
         </li>
         {past.map((job) => (
           <JobItem key={job.id} job={job} />
