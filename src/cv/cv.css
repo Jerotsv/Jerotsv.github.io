@@ -24,13 +24,6 @@ h1 { font-size: 28pt; line-height: .95; font-weight: 800; letter-spacing: -.03em
 .contact b { color: var(--ink); font-weight: 500; }
 .quote { font-family: Newsreader, serif; font-style: italic; font-size: 11.5pt; line-height: 1.35; margin: 6mm 0 1.5mm; }
 .lead { font-size: 9pt; line-height: 1.5; color: var(--mute); max-width: 165mm; }
-.spine { margin-top: 6mm; }
-.bar { position: relative; height: 2.4px; background: linear-gradient(90deg, var(--ret) 0 75%, var(--tl) 75% 100%); }
-.bar::after { content: ""; position: absolute; right: -1px; top: -3.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--tl); }
-.yrs { display: grid; grid-template-columns: 10fr 8fr 3fr 3fr; font-size: 7.5pt; color: var(--mute); margin-top: 2mm; }
-.yrs b { color: var(--ink); font-weight: 500; }
-.yrs div:nth-child(n+3) b { color: var(--tl); }
-.yrs div:last-child { text-align: right; }
 
 .body { flex: 1; display: grid; grid-template-columns: 1fr 58mm; align-content: start; gap: 9mm; padding: 8mm 14mm 10mm; color: var(--txt); }
 h2 { font-size: 11.5pt; font-weight: 700; letter-spacing: -.01em; padding-bottom: 1.5mm; border-bottom: 1.5px solid var(--txt); margin-bottom: 3.5mm; }

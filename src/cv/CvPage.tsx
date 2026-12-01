@@ -29,16 +29,6 @@ export function CvPage({ t }: { t: Content }) {
         </div>
         <p className="quote">{t.hero.quote}</p>
         <p className="lead">{t.hero.lead}</p>
-        <div className="spine">
-          <div className="bar" />
-          <div className="yrs">
-            {t.spine.map((s) => (
-              <div key={s.year}>
-                <b>{s.year}</b> {s.label}
-              </div>
-            ))}
-          </div>
-        </div>
       </header>
 
       <div className="body">
