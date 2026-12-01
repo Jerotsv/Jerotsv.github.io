@@ -45,15 +45,29 @@ export interface MiniProject {
   description: string
 }
 
+export interface EducationItem {
+  kind: 'degree' | 'course'
+  current?: boolean
+  title: string
+  /** Versión corta para el PDF. */
+  short: string
+  when: string
+  whenShort: string
+  where: string
+  whereShort: string
+  /** Solo en la web. */
+  topics: string[]
+}
+
 export interface Content {
   meta: { title: string; htmlLang: string }
-  nav: { trajectory: string; projects: string; stack: string; contact: string; download: string; downloadShort: string; langLabel: string }
+  nav: { trajectory: string; projects: string; stack: string; education: string; contact: string; download: string; downloadShort: string; langLabel: string }
   hero: { role: string; status: string; quote: string; lead: string; write: string }
   spine: { year: string; label: string; detail: string }[]
   trajectory: { title: string; sub: string; turn: string; jobs: Job[]; education: { when: string; title: string; detail: string } }
   projects: { title: string; sub: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
   stack: { title: string; sub: string; groups: { id: string; title: string; items: string[] }[] }
-  education: { title: string; sub: string; items: { title: string; short: string; when: string; whenShort: string; where: string; whereShort: string }[] }
+  education: { title: string; sub: string; current: string; degrees: string; courses: string; items: EducationItem[] }
   footer: { title: string; availability: string }
   pdf: { experience: string; projects: string; stack: string; education: string; webVersion: string }
 }
@@ -64,6 +78,7 @@ const es: Content = {
     trajectory: 'Trayectoria',
     projects: 'Proyectos',
     stack: 'Stack',
+    education: 'Formación',
     contact: 'Contacto',
     download: 'Descargar CV',
     downloadShort: 'CV',
@@ -190,13 +205,46 @@ const es: Content = {
   },
   education: {
     title: 'Formación',
-    sub: 'Formación reglada y cursos.',
+    sub: 'Formación reglada y cursos, de lo más reciente a lo más antiguo.',
+    current: 'en curso',
+    degrees: 'Formación reglada',
+    courses: 'Cursos',
     items: [
-      { title: 'Grado Superior en Desarrollo de Aplicaciones Web', short: 'Grado Superior DAW', when: 'Sep. 2025 – actualidad', whenShort: '2025 – act.', where: 'Instituto FP Superior José Martínez', whereShort: 'FP José Martínez' },
-      { title: 'Cert. Profesional IFCD0210 Desarrollo de Aplicaciones con Tecnología Web', short: 'Cert. IFCD0210 Aplicaciones Web', when: 'Nov. 2024 – Jun. 2025', whenShort: '2024 – 2025', where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas' },
-      { title: 'Interfaces y Experiencia de Usuario (UX/UI)', short: 'Interfaces y Experiencia de Usuario', when: 'Ago. 2024 – Oct. 2024', whenShort: '2024', where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas' },
-      { title: 'Google AI Essentials', short: 'Google AI Essentials', when: 'Ene. 2025', whenShort: '2025', where: 'Coursera', whereShort: 'Coursera' },
-      { title: 'Elements of AI', short: 'Elements of AI', when: 'Ago. 2024', whenShort: '2024', where: 'Universidad de Helsinki y Reaktor', whereShort: 'Univ. de Helsinki' },
+      {
+        kind: 'degree', current: true,
+        title: 'Grado Superior en Desarrollo de Aplicaciones Web', short: 'Grado Superior DAW',
+        when: 'Sep. 2025 – actualidad', whenShort: '2025 – act.',
+        where: 'Instituto FP Superior José Martínez', whereShort: 'FP José Martínez',
+        topics: ['Desarrollo en entorno cliente', 'Desarrollo en entorno servidor', 'Bases de datos', 'Despliegue de aplicaciones', 'Diseño de interfaces web'],
+      },
+      {
+        kind: 'degree',
+        title: 'Certificado Profesional IFCD0210 Desarrollo de Aplicaciones con Tecnología Web', short: 'Cert. IFCD0210 Aplicaciones Web',
+        when: 'Nov. 2024 – Jun. 2025', whenShort: '2024 – 2025',
+        where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas',
+        topics: ['TypeScript', 'Angular', 'Node y Express', 'MySQL y MongoDB', 'Prisma', 'Git y GitHub'],
+      },
+      {
+        kind: 'course',
+        title: 'Interfaces y Experiencia de Usuario (UX/UI)', short: 'Interfaces y Experiencia de Usuario',
+        when: 'Ago. 2024 – Oct. 2024', whenShort: '2024',
+        where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas',
+        topics: ['Figma', 'Investigación de usuarios', 'Prototipado', 'Usabilidad'],
+      },
+      {
+        kind: 'course',
+        title: 'Google AI Essentials', short: 'Google AI Essentials',
+        when: 'Ene. 2025', whenShort: '2025',
+        where: 'Coursera', whereShort: 'Coursera',
+        topics: ['Prompting', 'IA en el trabajo diario', 'Uso responsable de la IA'],
+      },
+      {
+        kind: 'course',
+        title: 'Elements of AI', short: 'Elements of AI',
+        when: 'Ago. 2024', whenShort: '2024',
+        where: 'Universidad de Helsinki y Reaktor', whereShort: 'Univ. de Helsinki',
+        topics: ['Fundamentos de IA', 'Machine learning', 'Redes neuronales'],
+      },
     ],
   },
   footer: { title: 'Hablemos', availability: 'Madrid · disponible para incorporación' },
@@ -209,6 +257,7 @@ const en: Content = {
     trajectory: 'Career',
     projects: 'Projects',
     stack: 'Stack',
+    education: 'Education',
     contact: 'Contact',
     download: 'Download CV',
     downloadShort: 'CV',
@@ -335,13 +384,46 @@ const en: Content = {
   },
   education: {
     title: 'Education',
-    sub: 'Formal education and courses.',
+    sub: 'Formal education and courses, most recent first.',
+    current: 'in progress',
+    degrees: 'Formal education',
+    courses: 'Courses',
     items: [
-      { title: 'Higher Vocational Degree in Web Application Development (DAW)', short: 'Web Application Development degree', when: 'Sep. 2025 – present', whenShort: '2025 – now', where: 'Instituto FP Superior José Martínez', whereShort: 'FP José Martínez' },
-      { title: 'Professional Certificate IFCD0210 Web Application Development', short: 'IFCD0210 Web Applications cert.', when: 'Nov. 2024 – Jun. 2025', whenShort: '2024 – 2025', where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas' },
-      { title: 'User Interfaces and User Experience (UX/UI)', short: 'UX/UI design course', when: 'Aug. 2024 – Oct. 2024', whenShort: '2024', where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas' },
-      { title: 'Google AI Essentials', short: 'Google AI Essentials', when: 'Jan. 2025', whenShort: '2025', where: 'Coursera', whereShort: 'Coursera' },
-      { title: 'Elements of AI', short: 'Elements of AI', when: 'Aug. 2024', whenShort: '2024', where: 'University of Helsinki and Reaktor', whereShort: 'Univ. of Helsinki' },
+      {
+        kind: 'degree', current: true,
+        title: 'Higher Vocational Degree in Web Application Development (DAW)', short: 'Web Application Development degree',
+        when: 'Sep. 2025 – present', whenShort: '2025 – now',
+        where: 'Instituto FP Superior José Martínez', whereShort: 'FP José Martínez',
+        topics: ['Client-side development', 'Server-side development', 'Databases', 'Application deployment', 'Web interface design'],
+      },
+      {
+        kind: 'degree',
+        title: 'Professional Certificate IFCD0210 Web Application Development', short: 'IFCD0210 Web Applications cert.',
+        when: 'Nov. 2024 – Jun. 2025', whenShort: '2024 – 2025',
+        where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas',
+        topics: ['TypeScript', 'Angular', 'Node and Express', 'MySQL and MongoDB', 'Prisma', 'Git and GitHub'],
+      },
+      {
+        kind: 'course',
+        title: 'User Interfaces and User Experience (UX/UI)', short: 'UX/UI design course',
+        when: 'Aug. 2024 – Oct. 2024', whenShort: '2024',
+        where: 'Centro de Formación Digital de San Blas', whereShort: 'CFD San Blas',
+        topics: ['Figma', 'User research', 'Prototyping', 'Usability'],
+      },
+      {
+        kind: 'course',
+        title: 'Google AI Essentials', short: 'Google AI Essentials',
+        when: 'Jan. 2025', whenShort: '2025',
+        where: 'Coursera', whereShort: 'Coursera',
+        topics: ['Prompting', 'AI in everyday work', 'Responsible AI'],
+      },
+      {
+        kind: 'course',
+        title: 'Elements of AI', short: 'Elements of AI',
+        when: 'Aug. 2024', whenShort: '2024',
+        where: 'University of Helsinki and Reaktor', whereShort: 'Univ. of Helsinki',
+        topics: ['AI fundamentals', 'Machine learning', 'Neural networks'],
+      },
     ],
   },
   footer: { title: "Let's talk", availability: 'Madrid · available to start' },
@@ -351,3 +433,6 @@ const en: Content = {
 export const content: Record<Lang, Content> = { es, en }
 
 export const pdfHref = (lang: Lang) => `/cv-${lang}.pdf`
+
+/** Nombre con el que se guarda el PDF al descargarlo. */
+export const pdfFileName = 'Jeronimo Tostado CV.pdf'

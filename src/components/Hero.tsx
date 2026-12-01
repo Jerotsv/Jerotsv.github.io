@@ -1,5 +1,5 @@
 import foto from '../assets/foto.jpg'
-import { contact, pdfHref, type Content, type Lang } from '../content'
+import { contact, pdfFileName, pdfHref, type Content, type Lang } from '../content'
 import { track } from '../lib/analytics'
 import { DownloadIcon, btnGhost, btnPrimary } from './ui'
 
@@ -29,7 +29,7 @@ export function Hero({ t, lang }: { t: Content; lang: Lang }) {
         <p className="mt-4 max-w-[62ch] text-[16.5px] leading-relaxed text-mute">{t.hero.lead}</p>
 
         <div className="mt-7 flex flex-wrap gap-2.5">
-          <a href={pdfHref(lang)} download className={btnPrimary} onClick={() => track(`cv-download-${lang}`)}>
+          <a href={pdfHref(lang)} download={pdfFileName} className={btnPrimary} onClick={() => track(`cv-download-${lang}`)}>
             <DownloadIcon />
             {t.nav.download}
           </a>

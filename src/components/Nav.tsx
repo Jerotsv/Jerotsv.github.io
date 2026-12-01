@@ -1,4 +1,4 @@
-import { pdfHref, type Content, type Lang } from '../content'
+import { pdfFileName, pdfHref, type Content, type Lang } from '../content'
 import { track } from '../lib/analytics'
 import { DownloadIcon, btnPrimary } from './ui'
 
@@ -13,6 +13,7 @@ export function Nav({ t, lang, onLang }: Props) {
     ['#trayectoria', t.nav.trajectory],
     ['#proyectos', t.nav.projects],
     ['#stack', t.nav.stack],
+    ['#formacion', t.nav.education],
     ['#contacto', t.nav.contact],
   ] as const
 
@@ -22,7 +23,7 @@ export function Nav({ t, lang, onLang }: Props) {
         <a href="#top" className="text-lg font-extrabold tracking-tight" aria-label="Jerónimo Tostado">
           jt<span className="text-teal">.</span>
         </a>
-        <div className="hidden gap-6 text-[15px] text-mute md:flex">
+        <div className="hidden gap-6 text-[15px] text-mute lg:flex">
           {links.map(([href, label]) => (
             <a key={href} href={href} className="hover:text-fg">
               {label}
@@ -43,7 +44,7 @@ export function Nav({ t, lang, onLang }: Props) {
               </button>
             ))}
           </div>
-          <a href={pdfHref(lang)} download className={`${btnPrimary} px-3`} onClick={() => track(`cv-download-${lang}`)}>
+          <a href={pdfHref(lang)} download={pdfFileName} className={`${btnPrimary} px-3`} onClick={() => track(`cv-download-${lang}`)}>
             <DownloadIcon />
             {t.nav.downloadShort}
           </a>
