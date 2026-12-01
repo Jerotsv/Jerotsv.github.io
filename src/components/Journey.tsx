@@ -19,7 +19,9 @@ export function Journey({ t }: { t: Content }) {
 
   const stage = stages[active]
   const firstDev = stages.findIndex((s) => s.era === 'dev')
-  const split = `${(firstDev / stages.length) * 100}%`
+  // Puntos repartidos de extremo a extremo: el primero al inicio de la línea, el último al final.
+  const pos = (i: number) => `${(i / last) * 100}%`
+  const split = pos(firstDev)
 
   // Posición horizontal (px) del centro de cada punto dentro de la pista.
   const measure = useCallback(() => {
@@ -94,24 +96,25 @@ export function Journey({ t }: { t: Content }) {
         onPointerCancel={endDrag}
         className={`relative touch-pan-y select-none py-3 ${dragging ? 'cursor-grabbing' : 'cursor-pointer'}`}
       >
-        <div
-          aria-hidden="true"
-          className="absolute left-2 right-0 top-[21px] h-1 rounded-full"
-          style={{ background: `linear-gradient(90deg, var(--color-retail) 0 ${split}, var(--color-teal) ${split} 100%)` }}
-        />
-        <span aria-hidden="true" className="absolute -right-1 top-[17px] size-3 rounded-full border-2 border-teal bg-ink-900" />
-
-        <div className="relative grid grid-cols-4">
+        {/* Raíl: la línea va del primer al último punto; cada punto es una etapa. */}
+        <div className="relative mx-[11px] h-[22px]">
+          <div
+            aria-hidden="true"
+            className="absolute inset-x-0 top-[9px] h-1 rounded-full"
+            style={{ background: `linear-gradient(90deg, var(--color-retail) 0 ${split}, var(--color-teal) ${split} 100%)` }}
+          />
           {stages.map((s, i) => (
-            <span key={s.id} className="grid h-[22px] w-[22px] place-items-center">
-              <span
-                ref={(el) => {
-                  markerRefs.current[i] = el
-                }}
-                aria-hidden="true"
-                className={`block size-4 rounded-full border-[3px] bg-ink-900 ${s.era === 'dev' ? 'border-teal' : 'border-retail'}`}
-              />
-            </span>
+            <span
+              key={s.id}
+              ref={(el) => {
+                markerRefs.current[i] = el
+              }}
+              aria-hidden="true"
+              style={{ left: pos(i) }}
+              className={`absolute top-[3px] block size-4 -translate-x-1/2 rounded-full border-[3px] bg-ink-900 ${
+                s.era === 'dev' ? 'border-teal' : 'border-retail'
+              }`}
+            />
           ))}
         </div>
 
@@ -135,18 +138,21 @@ export function Journey({ t }: { t: Content }) {
         />
       </div>
 
-      {/* Nombres: también se pueden pulsar */}
-      <div className="grid grid-cols-4">
+      {/* Nombres bajo cada punto: también se pueden pulsar */}
+      <div className="relative mx-[11px] h-6 sm:h-11">
         {stages.map((s, i) => {
           const selected = i === active
           const isDev = s.era === 'dev'
+          // El primero se alinea a la izquierda, el último a la derecha y los demás centrados en su punto.
+          const align = i === 0 ? '-ml-[11px] items-start text-left' : i === last ? '-translate-x-[calc(100%-11px)] items-end text-right' : '-translate-x-1/2 items-center text-center'
           return (
             <button
               key={s.id}
               type="button"
               tabIndex={-1}
               onClick={() => setActive(i)}
-              className="group flex flex-col items-start pr-2 text-left"
+              style={{ left: pos(i) }}
+              className={`group absolute top-0 flex flex-col whitespace-nowrap ${align}`}
             >
               <span className={`text-[13px] ${isDev ? 'text-teal' : 'text-mute'} ${selected ? 'max-sm:font-semibold' : ''}`}>
                 <span className="sm:hidden">{s.year}</span>
