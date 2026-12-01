@@ -102,7 +102,7 @@ const es: Content = {
     title: 'Trayectoria',
     sub: 'De lo más reciente a lo más antiguo. En verde azulado, la etapa de desarrollo.',
     education: {
-      when: 'Sep. 2024 – actualidad · Madrid',
+      when: 'Ago. 2024 – actualidad · Madrid',
       title: 'Formación en desarrollo',
       detail: 'Desarrollo web y UX/UI',
       items: [
@@ -289,7 +289,7 @@ const en: Content = {
     title: 'Career',
     sub: 'Most recent first. Teal marks the development years.',
     education: {
-      when: 'Sep. 2024 – present · Madrid',
+      when: 'Aug. 2024 – present · Madrid',
       title: 'Development training',
       detail: 'Web development and UX/UI',
       items: [
