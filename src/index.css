@@ -44,7 +44,10 @@
   background: var(--color-retail);
 }
 .timeline > li[data-era="dev"]::after { background: var(--color-teal); }
-.timeline > li[data-era="turn"]::after { top: -.5rem; background: linear-gradient(180deg, var(--color-teal), var(--color-retail)); }
+/* El hito "Ahora" es un anillo hueco: marca dónde estás, no una etapa cerrada. */
+.timeline > li.timeline-now::before { background: var(--color-ink-950); border-color: var(--color-teal); box-shadow: 0 0 0 4px rgb(121 199 195 / .18); }
+/* El tramo de Forestadent a Mercadona pasa de turquesa a gris: ahí empieza el cambio de carrera. */
+.timeline > li[data-era="dev"]:has(+ li[data-era="retail"])::after { background: linear-gradient(180deg, var(--color-teal), var(--color-retail)); }
 .timeline > li:last-child::after { display: none; }
 .timeline-dot::before {
   z-index: 1;
