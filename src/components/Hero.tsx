@@ -1,6 +1,7 @@
 import foto from '../assets/foto.jpg'
 import { contact, pdfFileName, pdfHref, type Content, type Lang } from '../content'
 import { track } from '../lib/analytics'
+import { ContactButton } from './ContactButton'
 import { DownloadIcon, btnGhost, btnPrimary } from './ui'
 
 export function Hero({ t, lang }: { t: Content; lang: Lang }) {
@@ -35,7 +36,7 @@ export function Hero({ t, lang }: { t: Content; lang: Lang }) {
           </a>
           <a href={contact.linkedin} target="_blank" rel="noopener" className={btnGhost}>LinkedIn</a>
           <a href={contact.github} target="_blank" rel="noopener" className={btnGhost}>GitHub</a>
-          <a href={`mailto:${contact.email}`} className={btnGhost}>{t.hero.write}</a>
+          <ContactButton t={t} />
         </div>
 
         <Spine t={t} />

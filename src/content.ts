@@ -62,7 +62,7 @@ export interface EducationItem {
 export interface Content {
   meta: { title: string; htmlLang: string }
   nav: { trajectory: string; projects: string; stack: string; education: string; contact: string; download: string; downloadShort: string; langLabel: string }
-  hero: { role: string; status: string; quote: string; lead: string; write: string }
+  hero: { role: string; status: string; quote: string; lead: string; write: string; copied: string; copiedHint: string }
   spine: { year: string; label: string; detail: string }[]
   trajectory: { title: string; jobs: Job[]; education: { when: string; title: string; detail: string; items: string[] } }
   projects: { title: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
@@ -91,6 +91,8 @@ const es: Content = {
       '15 años liderando equipos, gestionando recursos y optimizando procesos en retail y comercial. Hoy aplico esa experiencia a diseñar y desarrollar productos web centrados en el usuario.',
     lead: 'Desarrollador full stack junior especializado en UX/UI. Diseño y desarrollo productos web trabajando con IA en todo el ciclo: diseño, código, tests y revisión.',
     write: 'Contacto',
+    copied: 'Email copiado',
+    copiedHint: 'pégalo en tu correo si no se ha abierto solo.',
   },
   spine: [
     { year: '2006', label: 'Grupo KAT', detail: 'Montaje y ventas' },
@@ -274,6 +276,8 @@ const en: Content = {
       '15 years leading teams, managing resources and optimising processes in retail and sales. Today I apply that experience to designing and building user-centred web products.',
     lead: 'Junior full stack developer specialised in UX/UI. I design and build web products working with AI across the whole cycle: design, code, tests and review.',
     write: 'Contact',
+    copied: 'Email copied',
+    copiedHint: "paste it into your email if it didn't open on its own.",
   },
   spine: [
     { year: '2006', label: 'Grupo KAT', detail: 'Installation and sales' },
