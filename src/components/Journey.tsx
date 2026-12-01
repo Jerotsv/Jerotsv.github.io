@@ -2,19 +2,22 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import type { Content } from '../content'
 
 /**
- * Navegador de etapas de la cabecera: cada etapa es una pestaña con su tramo de barra
- * (gris retail, turquesa desarrollo). Al elegir una se ve su resumen y un enlace a la trayectoria.
- * Teclado: flechas izquierda/derecha, Inicio y Fin.
+ * Línea del tiempo de la cabecera: una barra (gris retail, turquesa desarrollo) con un punto
+ * por etapa. Cada punto es pulsable y muestra debajo el resumen de esa etapa y un enlace a la
+ * trayectoria. Teclado: flechas izquierda/derecha, Inicio y Fin.
  */
 export function Journey({ t }: { t: Content }) {
   const stages = t.spine
   const [active, setActive] = useState(stages.length - 1)
-  const tabs = useRef<(HTMLButtonElement | null)[]>([])
+  const buttons = useRef<(HTMLButtonElement | null)[]>([])
   const stage = stages[active]
+  // Donde empieza la etapa de desarrollo, la barra cambia de gris a turquesa.
+  const firstDev = stages.findIndex((s) => s.era === 'dev')
+  const split = `${(firstDev / stages.length) * 100}%`
 
   const select = (i: number) => {
     setActive(i)
-    tabs.current[i]?.focus()
+    buttons.current[i]?.focus()
   }
 
   const onKeyDown = (e: KeyboardEvent) => {
@@ -26,41 +29,66 @@ export function Journey({ t }: { t: Content }) {
   }
 
   return (
-    <div className="mt-11 overflow-hidden rounded-[14px] border border-line bg-ink-900">
-      <div role="tablist" aria-label={t.journey.label} onKeyDown={onKeyDown} className="grid grid-cols-2 sm:grid-cols-4">
-        {stages.map((s, i) => {
-          const selected = i === active
-          const dev = s.era === 'dev'
-          return (
-            <button
-              key={s.id}
-              ref={(el) => {
-                tabs.current[i] = el
-              }}
-              type="button"
-              role="tab"
-              id={`stage-tab-${s.id}`}
-              aria-selected={selected}
-              aria-controls="stage-panel"
-              tabIndex={selected ? 0 : -1}
-              onClick={() => setActive(i)}
-              className={`group relative px-4 pb-3.5 pt-5 text-left transition-colors focus-visible:z-10 sm:px-5 ${
-                selected ? 'bg-ink-800' : 'hover:bg-ink-800/50'
-              } ${i % 2 === 1 ? 'border-l border-line' : ''} ${i >= 2 ? 'border-t border-line sm:border-t-0' : ''} ${
-                i === 2 ? 'sm:border-l' : ''
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`absolute inset-x-0 top-0 transition-all ${selected ? 'h-1.5' : 'h-1'} ${dev ? 'bg-teal' : 'bg-retail'} ${
-                  selected ? '' : 'opacity-60 group-hover:opacity-100'
-                }`}
-              />
-              <span className={`block text-[13px] ${dev ? 'text-teal' : 'text-mute'}`}>{s.range}</span>
-              <span className={`mt-0.5 block font-semibold ${selected ? 'text-fg' : 'text-fg/85'}`}>{s.label}</span>
-            </button>
-          )
-        })}
+    <div className="mt-11 rounded-[14px] border border-line bg-ink-900 px-4 pb-5 pt-6 sm:px-6">
+      <div className="relative">
+        {/* La línea */}
+        <div
+          aria-hidden="true"
+          className="absolute left-2 right-0 top-[9px] h-1 rounded-full"
+          style={{ background: `linear-gradient(90deg, var(--color-retail) 0 ${split}, var(--color-teal) ${split} 100%)` }}
+        />
+        {/* Final de la línea: hoy */}
+        <span aria-hidden="true" className="absolute -right-1 top-[5px] size-3 rounded-full border-2 border-teal bg-ink-900" />
+
+        <div role="tablist" aria-label={t.journey.label} onKeyDown={onKeyDown} className="relative grid grid-cols-4">
+          {stages.map((s, i) => {
+            const selected = i === active
+            const dev = s.era === 'dev'
+            return (
+              <button
+                key={s.id}
+                ref={(el) => {
+                  buttons.current[i] = el
+                }}
+                type="button"
+                role="tab"
+                id={`stage-tab-${s.id}`}
+                aria-selected={selected}
+                aria-controls="stage-panel"
+                tabIndex={selected ? 0 : -1}
+                onClick={() => setActive(i)}
+                className="group flex flex-col items-start rounded-lg pb-1 pr-2 text-left"
+              >
+                <span className="grid h-[22px] w-[22px] place-items-center">
+                  <span
+                    aria-hidden="true"
+                    className={`block rounded-full border-[3px] transition-all duration-200 motion-reduce:transition-none ${
+                      dev ? 'border-teal' : 'border-retail'
+                    } ${
+                      selected
+                        ? `size-[22px] ${dev ? 'bg-teal shadow-[0_0_0_6px_rgb(121_199_195/.2)]' : 'bg-retail shadow-[0_0_0_6px_rgb(108_127_143/.25)]'}`
+                        : 'size-4 bg-ink-900 group-hover:scale-125'
+                    }`}
+                  />
+                </span>
+                <span
+                  className={`mt-2.5 text-[13px] ${dev ? 'text-teal' : 'text-mute'} ${selected ? 'max-sm:font-semibold' : ''}`}
+                >
+                  <span className="sm:hidden">{s.year}</span>
+                  <span className="hidden sm:inline">{s.range}</span>
+                </span>
+                <span
+                  className={`hidden text-[15px] leading-tight sm:block ${
+                    selected ? 'font-semibold text-fg' : 'text-fg/75 group-hover:text-fg'
+                  }`}
+                >
+                  {s.label}
+                </span>
+                <span className="sr-only sm:hidden">{s.label}</span>
+              </button>
+            )
+          })}
+        </div>
       </div>
 
       <div
@@ -68,8 +96,11 @@ export function Journey({ t }: { t: Content }) {
         id="stage-panel"
         role="tabpanel"
         aria-labelledby={`stage-tab-${stage.id}`}
-        className="animate-[stage-in_.25s_ease-out] border-t border-line px-5 py-5 motion-reduce:animate-none sm:px-6"
+        className="mt-5 animate-[stage-in_.25s_ease-out] rounded-xl border border-line bg-ink-800/60 px-4 py-4 motion-reduce:animate-none sm:px-5"
       >
+        <p className={`mb-1 text-[13px] sm:hidden ${stage.era === 'dev' ? 'text-teal' : 'text-mute'}`}>
+          {stage.label} · {stage.range}
+        </p>
         <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
           <p className="text-[17px] font-semibold">
             {stage.role}
