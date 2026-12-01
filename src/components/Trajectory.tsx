@@ -3,21 +3,22 @@ import { Rich } from '../lib/rich'
 import { Section, Tag } from './ui'
 
 export function Trajectory({ t }: { t: Content }) {
-  const now = t.trajectory.now
+  const [current, ...past] = t.trajectory.jobs
+  const edu = t.trajectory.education
 
   return (
     <Section id="trayectoria" title={t.trajectory.title} sub={t.trajectory.sub}>
       <ol className="timeline">
-        <li className="timeline-dot timeline-now relative mb-8" data-era="dev">
-          <p className="text-[15px] text-mute">
-            <strong className="mr-2 font-bold text-teal">{now.label}</strong>
-            {now.text}{' '}
-            <a href="#formacion" className="whitespace-nowrap text-teal underline-offset-4 hover:underline">
-              {now.link}
-            </a>
-          </p>
+        <JobItem job={current} />
+        <li className="timeline-dot relative mb-8" data-era="dev">
+          <p className="text-[13.5px] text-mute">{edu.when}</p>
+          <h3 className="mt-0.5 text-[21px] font-bold">{edu.title}</h3>
+          <p className="text-[15px] text-teal">{edu.detail}</p>
         </li>
-        {t.trajectory.jobs.map((job) => (
+        <li className="-mt-2 mb-8 text-[13.5px] text-teal" data-era="turn">
+          {t.trajectory.turn}
+        </li>
+        {past.map((job) => (
           <JobItem key={job.id} job={job} />
         ))}
       </ol>
