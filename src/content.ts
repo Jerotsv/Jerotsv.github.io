@@ -102,11 +102,11 @@ const es: Content = {
     title: 'Trayectoria',
     sub: 'De lo más reciente a lo más antiguo. En verde azulado, la etapa de desarrollo.',
     education: {
-      when: 'Ago. 2024 – actualidad · Madrid',
+      when: 'Ago. 2024 – Actualidad · Madrid',
       title: 'Formación en desarrollo',
       detail: 'Desarrollo web y UX/UI',
       items: [
-        '**Grado Superior en Desarrollo de Aplicaciones Web (DAW)** · Sep. 2025 – actualidad, en curso',
+        '**Grado Superior en Desarrollo de Aplicaciones Web (DAW)** · Sep. 2025 – Actualidad, en curso',
         '**Cert. Profesional IFCD0210 Desarrollo de Aplicaciones con Tecnología Web** · Nov. 2024 – Jun. 2025',
         '**Interfaces y Experiencia de Usuario (UX/UI)** · Ago. 2024 – Oct. 2024',
       ],
@@ -221,7 +221,7 @@ const es: Content = {
       {
         kind: 'degree', current: true,
         title: 'Grado Superior en Desarrollo de Aplicaciones Web', short: 'Grado Superior DAW',
-        when: 'Sep. 2025 – actualidad', whenShort: '2025 – act.',
+        when: 'Sep. 2025 – Actualidad', whenShort: '2025 – Act.',
         where: 'Instituto FP Superior José Martínez', whereShort: 'FP José Martínez',
         topics: ['Desarrollo en entorno cliente', 'Desarrollo en entorno servidor', 'Bases de datos', 'Despliegue de aplicaciones', 'Diseño de interfaces web'],
       },
@@ -289,11 +289,11 @@ const en: Content = {
     title: 'Career',
     sub: 'Most recent first. Teal marks the development years.',
     education: {
-      when: 'Aug. 2024 – present · Madrid',
+      when: 'Aug. 2024 – Present · Madrid',
       title: 'Development training',
       detail: 'Web development and UX/UI',
       items: [
-        '**Higher Vocational Degree in Web Application Development (DAW)** · Sep. 2025 – present, in progress',
+        '**Higher Vocational Degree in Web Application Development (DAW)** · Sep. 2025 – Present, in progress',
         '**Professional Certificate IFCD0210 Web Application Development** · Nov. 2024 – Jun. 2025',
         '**User Interfaces and User Experience (UX/UI)** · Aug. 2024 – Oct. 2024',
       ],
@@ -408,7 +408,7 @@ const en: Content = {
       {
         kind: 'degree', current: true,
         title: 'Higher Vocational Degree in Web Application Development (DAW)', short: 'Web Application Development degree',
-        when: 'Sep. 2025 – present', whenShort: '2025 – now',
+        when: 'Sep. 2025 – Present', whenShort: '2025 – Now',
         where: 'Instituto FP Superior José Martínez', whereShort: 'FP José Martínez',
         topics: ['Client-side development', 'Server-side development', 'Databases', 'Application deployment', 'Web interface design'],
       },
