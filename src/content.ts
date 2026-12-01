@@ -133,7 +133,7 @@ const es: Content = {
     {
       id: 'forestadent', era: 'dev', year: '2026', label: 'Forestadent',
       range: 'Oct. – Dic. 2026', duration: 'Prácticas', role: 'Desarrollador full stack',
-      points: ['Laravel, Livewire, React y Filament', 'Motor de un asistente con LLMs', 'Más de 200 commits en 2 meses'],
+      points: ['Laravel, Livewire, React y Filament', 'Equipo de 6 personas', 'Plataforma de ortodoncia en producción', 'Rediseño completo de forestadent.studio'],
       target: 'tl-forestadent',
     },
   ],
@@ -339,7 +339,7 @@ const en: Content = {
     {
       id: 'forestadent', era: 'dev', year: '2026', label: 'Forestadent',
       range: 'Oct. – Dec. 2026', duration: 'Internship', role: 'Full stack developer',
-      points: ['Laravel, Livewire, React and Filament', 'Engine of an LLM assistant', 'Over 200 commits in 2 months'],
+      points: ['Laravel, Livewire, React and Filament', 'Team of 6 people', 'Orthodontics platform in production', 'Full redesign of forestadent.studio'],
       target: 'tl-forestadent',
     },
   ],
