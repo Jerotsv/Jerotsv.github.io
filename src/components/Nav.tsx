@@ -1,5 +1,6 @@
 import { pdfFileName, pdfHref, type Content, type Lang } from '../content'
 import { track } from '../lib/analytics'
+import { Logo } from './Logo'
 import { DownloadIcon, btnPrimary } from './ui'
 
 interface Props {
@@ -20,8 +21,9 @@ export function Nav({ t, lang, onLang }: Props) {
   return (
     <nav className="sticky top-0 z-10 border-b border-line bg-ink-950/90 backdrop-blur-md">
       <div className="mx-auto flex h-[60px] max-w-[1040px] items-center justify-between gap-4 px-6">
-        <a href="#top" className="text-lg font-extrabold tracking-tight" aria-label="Jerónimo Tostado">
-          jt<span className="text-teal">.</span>
+        <a href="#top" className="flex items-center gap-2.5 font-bold tracking-tight" aria-label="Jerónimo Tostado">
+          <Logo />
+          <span className="hidden sm:inline">Jerónimo Tostado</span>
         </a>
         <div className="hidden gap-6 text-[15px] text-mute lg:flex">
           {links.map(([href, label]) => (
