@@ -160,9 +160,10 @@ const es: Content = {
         role: 'Desarrollador full stack',
         tag: 'prácticas',
         bullets: [
-          'Desarrollo full stack en **Laravel, Livewire, React/Inertia y Filament** sobre una plataforma de ortodoncia en producción, una herramienta interna de gestión de proyectos con agentes de IA y las pantallas de fabricación (login de operarios con QR).',
-          'Construí el motor de un **asistente de IA con LLMs**: herramientas en paralelo con permisos, pseudonimización de datos de pacientes, servidor MCP, sandbox de código y sistema de evaluación.',
-          'Trabajo diario con Claude Code y agentes propios en todo el ciclo: diseño, código, tests automatizados y revisión de PRs. **Más de 200 commits en 2 meses.**',
+          'Desarrollo full stack en **Laravel, Livewire, React/Inertia y Filament** sobre una plataforma de ortodoncia en producción, dentro de un **equipo de 6 personas**.',
+          'Nuevas funcionalidades en una herramienta interna de gestión de proyectos con agentes de IA y en las pantallas de fabricación, con login de operarios por QR.',
+          '**Rediseño completo de forestadent.studio**, de la identidad visual al código: web bilingüe con registro de clínicas.',
+          'Trabajo diario con Claude Code y agentes de IA en todo el ciclo: diseño, código, tests automatizados y revisión de PRs.',
         ],
         pdfBullets: [
           'Desarrollo full stack en **Laravel, Livewire, React y Filament** sobre una plataforma de ortodoncia en producción, en un **equipo de 6 personas**.',
@@ -366,9 +367,10 @@ const en: Content = {
         role: 'Full stack developer',
         tag: 'internship',
         bullets: [
-          'Full stack development with **Laravel, Livewire, React/Inertia and Filament** on an orthodontics platform in production, an internal project management tool with AI agents, and the manufacturing screens (operator login via QR).',
-          'Built the engine of an **AI assistant powered by LLMs**: parallel tools with permissions, pseudonymisation of patient data, an MCP server, a code sandbox and an evaluation system.',
-          'Daily work with Claude Code and in-house agents across the whole cycle: design, code, automated tests and PR review. **Over 200 commits in 2 months.**',
+          'Full stack development with **Laravel, Livewire, React/Inertia and Filament** on an orthodontics platform in production, as part of a **team of 6 people**.',
+          'New features for an internal project management tool with AI agents and for the manufacturing screens, with operator login via QR.',
+          '**Full redesign of forestadent.studio**, from visual identity to code: a bilingual site with clinic sign-up.',
+          'Daily work with Claude Code and AI agents across the whole cycle: design, code, automated tests and PR review.',
         ],
         pdfBullets: [
           'Full stack development with **Laravel, Livewire, React and Filament** on an orthodontics platform in production, in a **team of 6 people**.',
