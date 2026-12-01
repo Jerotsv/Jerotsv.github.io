@@ -127,7 +127,7 @@ const es: Content = {
     {
       id: 'formacion', era: 'dev', year: '2024', label: 'Formación',
       range: '2024 – Actualidad', duration: 'DAW en curso', role: 'Desarrollo web y UX/UI',
-      points: ['Grado Superior DAW (en curso)', 'Certificado IFCD0210', 'Curso de UX/UI'],
+      points: ['Grado Superior DAW (en curso)', 'Certificado IFCD0210', 'Curso de UX/UI', 'Google AI Essentials', 'Elements of AI'],
       target: 'tl-formacion',
     },
     {
@@ -333,7 +333,7 @@ const en: Content = {
     {
       id: 'formacion', era: 'dev', year: '2024', label: 'Training',
       range: '2024 – Present', duration: 'Degree in progress', role: 'Web development and UX/UI',
-      points: ['Web Application Development degree (in progress)', 'IFCD0210 certificate', 'UX/UI course'],
+      points: ['Web Application Development degree (in progress)', 'IFCD0210 certificate', 'UX/UI course', 'Google AI Essentials', 'Elements of AI'],
       target: 'tl-formacion',
     },
     {

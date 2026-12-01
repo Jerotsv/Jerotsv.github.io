@@ -126,18 +126,13 @@ export function Journey({ t }: { t: Content }) {
           aria-valuenow={active}
           aria-valuetext={`${stage.label}, ${stage.range}`}
           onKeyDown={onKeyDown}
-          className={`absolute top-[11px] grid size-[26px] -translate-x-1/2 place-items-center rounded-full ${
+          className={`absolute top-[11px] size-[26px] -translate-x-1/2 rounded-full ${
             dev ? 'bg-teal shadow-[0_0_0_7px_rgb(121_199_195/.22)]' : 'bg-retail shadow-[0_0_0_7px_rgb(108_127_143/.3)]'
           } ${dragging ? 'scale-110 cursor-grabbing' : 'cursor-grab transition-[left,transform] duration-300 ease-out motion-reduce:transition-none'} ${
             xs.length ? 'opacity-100' : 'opacity-0'
           }`}
           style={{ left: handleX ?? 0 }}
-        >
-          <span aria-hidden="true" className="flex gap-[3px]">
-            <i className="block h-2.5 w-[2px] rounded bg-ink-950/70" />
-            <i className="block h-2.5 w-[2px] rounded bg-ink-950/70" />
-          </span>
-        </div>
+        />
       </div>
 
       {/* Nombres: también se pueden pulsar */}
