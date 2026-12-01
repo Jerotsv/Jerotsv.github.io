@@ -15,9 +15,6 @@ export function Trajectory({ t }: { t: Content }) {
           <h3 className="mt-0.5 text-[21px] font-bold">{edu.title}</h3>
           <p className="text-[15px] text-teal">{edu.detail}</p>
         </li>
-        <li className="-mt-2 mb-8 text-[13.5px] text-teal" data-era="turn">
-          {t.trajectory.turn}
-        </li>
         {past.map((job) => (
           <JobItem key={job.id} job={job} />
         ))}

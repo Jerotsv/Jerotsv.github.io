@@ -36,7 +36,7 @@
 }
 
 /* Línea temporal vertical. Cada hito dibuja su punto y el tramo hasta el siguiente,
-   en turquesa (desarrollo) o gris (retail). El hito de "cambio de rumbo" funde ambos. */
+   en turquesa (desarrollo) o gris (retail). */
 .timeline { position: relative; padding-left: 2.25rem; }
 .timeline > li { position: relative; }
 .timeline > li::after {
@@ -44,7 +44,8 @@
   background: var(--color-retail);
 }
 .timeline > li[data-era="dev"]::after { background: var(--color-teal); }
-.timeline > li[data-era="turn"]::after { top: -.5rem; background: linear-gradient(180deg, var(--color-teal), var(--color-retail)); }
+/* El tramo entre la última etapa de desarrollo y la primera de retail funde los dos colores. */
+.timeline > li[data-era="dev"]:has(+ li[data-era="retail"])::after { background: linear-gradient(180deg, var(--color-teal), var(--color-retail)); }
 .timeline > li:last-child::after { display: none; }
 .timeline-dot::before {
   z-index: 1;
