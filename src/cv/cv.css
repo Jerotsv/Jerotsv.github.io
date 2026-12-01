@@ -15,10 +15,11 @@ body { font-family: "Bricolage Grotesque Variable", sans-serif; -webkit-print-co
 @media print { html { background: none; } .page { margin: 0; box-shadow: none; } }
 
 .head { background: var(--bg); color: var(--ink); padding: 11mm 14mm 8mm; }
-.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 8mm; }
+.row { display: flex; justify-content: space-between; align-items: flex-start; gap: 5mm; }
 .id { display: flex; gap: 5mm; align-items: center; }
 .ph { width: 22mm; height: 22mm; border-radius: 50%; border: 2px solid var(--tl); object-fit: cover; flex: none; }
-h1 { font-size: 28pt; line-height: .95; font-weight: 800; letter-spacing: -.03em; }
+/* El nombre nunca se parte: en Linux (GitHub Actions) la fuente sale algo más ancha que en Windows. */
+h1 { font-size: 27pt; line-height: .95; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; }
 .role { color: var(--tl); font-size: 12pt; margin-top: 2mm; }
 .contact { font-size: 8.5pt; line-height: 1.65; color: var(--mute); text-align: right; }
 .contact b { color: var(--ink); font-weight: 500; }
