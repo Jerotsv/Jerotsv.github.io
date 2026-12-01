@@ -64,7 +64,7 @@ export interface Content {
   nav: { trajectory: string; projects: string; stack: string; education: string; contact: string; download: string; downloadShort: string; langLabel: string }
   hero: { role: string; status: string; quote: string; lead: string; write: string }
   spine: { year: string; label: string; detail: string }[]
-  trajectory: { title: string; sub: string; jobs: Job[]; education: { when: string; title: string; detail: string; items: string[] } }
+  trajectory: { title: string; jobs: Job[]; education: { when: string; title: string; detail: string; items: string[] } }
   projects: { title: string; sub: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
   stack: { title: string; sub: string; groups: { id: string; title: string; items: string[] }[] }
   education: { title: string; sub: string; current: string; degrees: string; courses: string; items: EducationItem[] }
@@ -100,7 +100,6 @@ const es: Content = {
   ],
   trajectory: {
     title: 'Trayectoria',
-    sub: 'De lo más reciente a lo más antiguo. En verde azulado, la etapa de desarrollo.',
     education: {
       when: 'Ago. 2024 – Actualidad · Madrid',
       title: 'Formación en desarrollo',
@@ -287,7 +286,6 @@ const en: Content = {
   ],
   trajectory: {
     title: 'Career',
-    sub: 'Most recent first. Teal marks the development years.',
     education: {
       when: 'Aug. 2024 – Present · Madrid',
       title: 'Development training',

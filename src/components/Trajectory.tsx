@@ -7,7 +7,7 @@ export function Trajectory({ t }: { t: Content }) {
   const edu = t.trajectory.education
 
   return (
-    <Section id="trayectoria" title={t.trajectory.title} sub={t.trajectory.sub}>
+    <Section id="trayectoria" title={t.trajectory.title}>
       <ol className="timeline">
         <JobItem job={current} />
         <li className="timeline-dot relative mb-8" data-era="dev">

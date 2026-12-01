@@ -22,12 +22,12 @@ const btnBase = 'inline-flex items-center gap-2 rounded-[9px] border px-4 py-2 t
 export const btnPrimary = `${btnBase} border-teal bg-teal font-bold text-[#0e2a2a] hover:bg-[#8fd3cf]`
 export const btnGhost = `${btnBase} border-line text-fg hover:border-mute`
 
-export function Section({ id, title, sub, children }: { id: string; title: string; sub: string; children: ReactNode }) {
+export function Section({ id, title, sub, children }: { id: string; title: string; sub?: string; children: ReactNode }) {
   return (
     <section id={id} className="border-t border-line py-10 md:py-14">
       <div className="mx-auto max-w-[1040px] px-6">
-        <h2 className="text-[28px] font-bold tracking-tight md:text-[30px]">{title}</h2>
-        <p className="mb-8 mt-1.5 max-w-[60ch] text-mute">{sub}</p>
+        <h2 className={`text-[28px] font-bold tracking-tight md:text-[30px] ${sub ? '' : 'mb-8'}`}>{title}</h2>
+        {sub && <p className="mb-8 mt-1.5 max-w-[60ch] text-mute">{sub}</p>}
         {children}
       </div>
     </section>
