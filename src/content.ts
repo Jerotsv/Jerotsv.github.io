@@ -240,7 +240,7 @@ const es: Content = {
   stack: {
     title: 'Stack',
     groups: [
-      { id: 'ux', title: 'UX/UI', items: ['Figma', 'Diseño de interfaces', 'Usabilidad', 'Accesibilidad'] },
+      { id: 'ux', title: 'UX/UI', items: ['Figma', 'Diseño de interfaces', 'Wireframes', 'Prototipado', 'Investigación de usuarios', 'Usabilidad', 'Accesibilidad', 'Diseño responsive', 'Design systems'] },
       { id: 'front', title: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Vue', 'Tailwind', 'HTML', 'CSS'] },
       { id: 'back', title: 'Backend', items: ['PHP', 'Laravel', 'Livewire', 'Filament', 'Node', 'Express', 'MySQL', 'MongoDB', 'Prisma'] },
       { id: 'ai', title: 'IA', items: ['LLMs', 'Claude Code', 'MCP', 'Agentes'] },
@@ -446,7 +446,7 @@ const en: Content = {
   stack: {
     title: 'Stack',
     groups: [
-      { id: 'ux', title: 'UX/UI', items: ['Figma', 'Interface design', 'Usability', 'Accessibility'] },
+      { id: 'ux', title: 'UX/UI', items: ['Figma', 'Interface design', 'Wireframes', 'Prototyping', 'User research', 'Usability', 'Accessibility', 'Responsive design', 'Design systems'] },
       { id: 'front', title: 'Frontend', items: ['TypeScript', 'JavaScript', 'React', 'Angular', 'Vue', 'Tailwind', 'HTML', 'CSS'] },
       { id: 'back', title: 'Backend', items: ['PHP', 'Laravel', 'Livewire', 'Filament', 'Node', 'Express', 'MySQL', 'MongoDB', 'Prisma'] },
       { id: 'ai', title: 'AI', items: ['LLMs', 'Claude Code', 'MCP', 'Agents'] },

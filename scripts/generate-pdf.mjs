@@ -16,11 +16,16 @@ try {
     await page.evaluate(() => document.fonts.ready)
 
     // Si el contenido no cabe en un A4, fallamos en vez de publicar un PDF cortado.
+    // Se mide el contenido visible más bajo (elementos sin hijos: textos, chips, bordes de tarjeta)
+    // y se exige un margen inferior mínimo de 6 mm dentro del A4.
     const overflow = await page.evaluate(() => {
-      const body = document.querySelector('.body')
-      if (!body) return 'no se encontró .body'
-      const over = [...body.children].find((c) => c.scrollHeight > body.clientHeight)
-      return over ? `${over.scrollHeight}px > ${body.clientHeight}px` : null
+      const sheet = document.querySelector('.page')
+      if (!sheet) return 'no se encontró .page'
+      const mm = 96 / 25.4
+      const limit = sheet.getBoundingClientRect().bottom - 6 * mm
+      const leaves = [...sheet.querySelectorAll('*')].filter((el) => el.children.length === 0)
+      const lowest = Math.max(...leaves.map((el) => el.getBoundingClientRect().bottom), ...[...sheet.querySelectorAll('.proj > div')].map((el) => el.getBoundingClientRect().bottom))
+      return lowest > limit ? `el contenido llega ${((lowest - limit) / mm).toFixed(1)} mm más abajo del margen inferior de 6 mm` : null
     })
     if (overflow) throw new Error(`El CV (${lang}) no cabe en una página A4: ${overflow}`)
 

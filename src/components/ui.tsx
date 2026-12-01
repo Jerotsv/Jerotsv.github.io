@@ -5,8 +5,9 @@ export function Chip({ children, tone = 'default' }: { children: ReactNode; tone
   return <span className={`rounded-md border px-2 py-0.5 font-mono text-xs ${toneClass}`}>{children}</span>
 }
 
-export function Tag({ children, tone = 'ai' }: { children: ReactNode; tone?: 'ai' | 'teal' }) {
-  const toneClass = tone === 'ai' ? 'border-amber/45 text-amber' : 'border-teal/45 text-teal'
+/** Ámbar = IA, turquesa = desarrollo / UX, neutro = el resto. */
+export function Tag({ children, tone = 'neutral' }: { children: ReactNode; tone?: 'ai' | 'teal' | 'neutral' }) {
+  const toneClass = { ai: 'border-amber/45 text-amber', teal: 'border-teal/45 text-teal', neutral: 'border-line text-mute' }[tone]
   return <span className={`inline-block rounded-md border px-1.5 text-xs leading-5 ${toneClass}`}>{children}</span>
 }
 
