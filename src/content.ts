@@ -165,9 +165,9 @@ const es: Content = {
           'Trabajo diario con Claude Code y agentes propios en todo el ciclo: diseño, código, tests automatizados y revisión de PRs. **Más de 200 commits en 2 meses.**',
         ],
         pdfBullets: [
-          'Desarrollo full stack en **Laravel, Livewire, React y Filament** en una plataforma de ortodoncia, una herramienta de gestión con agentes de IA y las pantallas de fabricación.',
-          'Construí el motor de un **asistente con LLMs**, con herramientas, permisos, servidor MCP y privacidad de datos.',
-          'Trabajo diario con Claude Code y agentes de IA, de la idea al código con tests. **Más de 200 commits en 2 meses.**',
+          'Desarrollo full stack en **Laravel, Livewire, React y Filament** sobre una plataforma de ortodoncia en producción, en un **equipo de 6 personas**.',
+          'Herramienta interna de gestión con agentes de IA y pantallas de fabricación con login de operarios por QR.',
+          'Trabajo diario con Claude Code y agentes de IA en todo el ciclo: diseño, código, tests y revisión de PRs.',
         ],
       },
       {
@@ -371,9 +371,9 @@ const en: Content = {
           'Daily work with Claude Code and in-house agents across the whole cycle: design, code, automated tests and PR review. **Over 200 commits in 2 months.**',
         ],
         pdfBullets: [
-          'Full stack development with **Laravel, Livewire, React and Filament** on an orthodontics platform, a management tool with AI agents and the manufacturing screens.',
-          'Built the engine of an **LLM-powered assistant**, with tools, permissions, an MCP server and data privacy.',
-          'Daily work with Claude Code and AI agents, from idea to tested code. **Over 200 commits in 2 months.**',
+          'Full stack development with **Laravel, Livewire, React and Filament** on an orthodontics platform in production, in a **team of 6 people**.',
+          'Internal management tool with AI agents and manufacturing screens with operator login via QR.',
+          'Daily work with Claude Code and AI agents across the whole cycle: design, code, tests and PR review.',
         ],
       },
       {
