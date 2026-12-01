@@ -45,6 +45,21 @@ export interface MiniProject {
   description: string
 }
 
+/** Una etapa del navegador de la cabecera (y de la barra del PDF). */
+export interface Stage {
+  id: string
+  era: Era
+  /** Año de inicio, para la barra del PDF. */
+  year: string
+  label: string
+  range: string
+  duration: string
+  role: string
+  points: string[]
+  /** Ancla de la trayectoria a la que lleva "Ver detalle". */
+  target: string
+}
+
 export interface EducationItem {
   kind: 'degree' | 'course'
   current?: boolean
@@ -63,7 +78,8 @@ export interface Content {
   meta: { title: string; htmlLang: string }
   nav: { trajectory: string; projects: string; stack: string; education: string; contact: string; download: string; downloadShort: string; langLabel: string }
   hero: { role: string; status: string; quote: string; lead: string; write: string; copied: string; copiedHint: string }
-  spine: { year: string; label: string; detail: string }[]
+  journey: { label: string; cta: string }
+  spine: Stage[]
   trajectory: { title: string; jobs: Job[]; education: { when: string; title: string; detail: string; items: string[] } }
   projects: { title: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
   stack: { title: string; groups: { id: string; title: string; items: string[] }[] }
@@ -94,11 +110,32 @@ const es: Content = {
     copied: 'Email copiado',
     copiedHint: 'pégalo en tu correo si no se ha abierto solo.',
   },
+  journey: { label: 'Etapas de mi trayectoria', cta: 'Ver detalle' },
   spine: [
-    { year: '2006', label: 'Grupo KAT', detail: 'Montaje y ventas' },
-    { year: '2016', label: 'Mercadona', detail: 'Gerente de tienda' },
-    { year: '2024', label: 'Formación', detail: 'IFCD0210, UX/UI, DAW en curso' },
-    { year: '2026', label: 'Forestadent', detail: 'Disponible' },
+    {
+      id: 'kat', era: 'retail', year: '2006', label: 'Grupo KAT',
+      range: '2006 – 2016', duration: '10 años', role: 'Agente comercial · Montador-conductor',
+      points: ['Captación de PYMES y grandes cuentas', 'Proyectos llave en mano para oficinas', 'Montaje y reparto a nivel nacional'],
+      target: 'tl-kat',
+    },
+    {
+      id: 'mercadona', era: 'retail', year: '2016', label: 'Mercadona',
+      range: '2016 – 2024', duration: '8 años', role: 'Gerente de tienda (A y B)',
+      points: ['Equipo de 25 personas a cargo', 'Planificación, stock y pedidos', 'Optimización de procesos'],
+      target: 'tl-mercadona',
+    },
+    {
+      id: 'formacion', era: 'dev', year: '2024', label: 'Formación',
+      range: '2024 – Actualidad', duration: 'DAW en curso', role: 'Desarrollo web y UX/UI',
+      points: ['Grado Superior DAW (en curso)', 'Certificado IFCD0210', 'Curso de UX/UI'],
+      target: 'tl-formacion',
+    },
+    {
+      id: 'forestadent', era: 'dev', year: '2026', label: 'Forestadent',
+      range: 'Oct. – Dic. 2026', duration: 'Prácticas', role: 'Desarrollador full stack',
+      points: ['Laravel, Livewire, React y Filament', 'Motor de un asistente con LLMs', 'Más de 200 commits en 2 meses'],
+      target: 'tl-forestadent',
+    },
   ],
   trajectory: {
     title: 'Trayectoria',
@@ -279,11 +316,32 @@ const en: Content = {
     copied: 'Email copied',
     copiedHint: "paste it into your email if it didn't open on its own.",
   },
+  journey: { label: 'Stages of my career', cta: 'See details' },
   spine: [
-    { year: '2006', label: 'Grupo KAT', detail: 'Installation and sales' },
-    { year: '2016', label: 'Mercadona', detail: 'Store manager' },
-    { year: '2024', label: 'Training', detail: 'IFCD0210, UX/UI, web dev degree' },
-    { year: '2026', label: 'Forestadent', detail: 'Available' },
+    {
+      id: 'kat', era: 'retail', year: '2006', label: 'Grupo KAT',
+      range: '2006 – 2016', duration: '10 years', role: 'Sales agent · Installer and driver',
+      points: ['Won SMEs and key accounts', 'Turnkey office projects', 'Nationwide installation and delivery'],
+      target: 'tl-kat',
+    },
+    {
+      id: 'mercadona', era: 'retail', year: '2016', label: 'Mercadona',
+      range: '2016 – 2024', duration: '8 years', role: 'Store manager (A and B)',
+      points: ['Team of 25 people', 'Planning, stock and ordering', 'Process optimisation'],
+      target: 'tl-mercadona',
+    },
+    {
+      id: 'formacion', era: 'dev', year: '2024', label: 'Training',
+      range: '2024 – Present', duration: 'Degree in progress', role: 'Web development and UX/UI',
+      points: ['Web Application Development degree (in progress)', 'IFCD0210 certificate', 'UX/UI course'],
+      target: 'tl-formacion',
+    },
+    {
+      id: 'forestadent', era: 'dev', year: '2026', label: 'Forestadent',
+      range: 'Oct. – Dec. 2026', duration: 'Internship', role: 'Full stack developer',
+      points: ['Laravel, Livewire, React and Filament', 'Engine of an LLM assistant', 'Over 200 commits in 2 months'],
+      target: 'tl-forestadent',
+    },
   ],
   trajectory: {
     title: 'Career',

@@ -2,6 +2,7 @@ import foto from '../assets/foto.jpg'
 import { contact, pdfFileName, pdfHref, type Content, type Lang } from '../content'
 import { track } from '../lib/analytics'
 import { ContactButton } from './ContactButton'
+import { Journey } from './Journey'
 import { DownloadIcon, btnGhost, btnPrimary } from './ui'
 
 export function Hero({ t, lang }: { t: Content; lang: Lang }) {
@@ -39,33 +40,8 @@ export function Hero({ t, lang }: { t: Content; lang: Lang }) {
           <ContactButton t={t} />
         </div>
 
-        <Spine t={t} />
+        <Journey t={t} />
       </div>
     </header>
-  )
-}
-
-/** Barra 2006 → 2026: gris para retail, turquesa para desarrollo. El corte coincide con la columna de 2024. */
-function Spine({ t }: { t: Content }) {
-  return (
-    <div className="mt-11 rounded-[14px] border border-line bg-ink-900 px-5 py-5 sm:px-6">
-      <div
-        className="relative my-1.5 h-1 rounded-sm"
-        style={{ background: 'linear-gradient(90deg, var(--color-retail) 0 75%, var(--color-teal) 75% 100%)' }}
-        aria-hidden="true"
-      >
-        <span className="absolute -right-0.5 -top-[5px] size-3.5 rounded-full bg-teal shadow-[0_0_0_5px_rgb(121_199_195/.2)]" />
-      </div>
-      <ol className="mt-3.5 grid grid-cols-2 gap-y-3 text-[13px] text-mute lg:grid-cols-[10fr_8fr_3fr_3fr] lg:gap-x-3">
-        {t.spine.map((s, i) => (
-          <li key={s.year} className={i === t.spine.length - 1 ? 'lg:text-right' : ''}>
-            <span className={`block text-[13.5px] font-medium ${i >= 2 ? 'text-teal' : 'text-fg'}`}>
-              {s.year} · {s.label}
-            </span>
-            {s.detail}
-          </li>
-        ))}
-      </ol>
-    </div>
   )
 }

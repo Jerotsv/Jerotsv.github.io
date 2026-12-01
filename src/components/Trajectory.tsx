@@ -10,7 +10,7 @@ export function Trajectory({ t }: { t: Content }) {
     <Section id="trayectoria" title={t.trajectory.title}>
       <ol className="timeline">
         <JobItem job={current} />
-        <li className="timeline-dot relative mb-8" data-era="dev">
+        <li id="tl-formacion" className="timeline-dot relative mb-8" data-era="dev">
           <p className="text-[13.5px] text-mute">{edu.when}</p>
           <h3 className="mt-0.5 text-[21px] font-bold">{edu.title}</h3>
           <p className="text-[15px] text-teal">{edu.detail}</p>
@@ -33,7 +33,7 @@ export function Trajectory({ t }: { t: Content }) {
 function JobItem({ job }: { job: Job }) {
   const dev = job.era === 'dev'
   return (
-    <li className="timeline-dot relative mb-8 last:mb-0" data-era={job.era}>
+    <li id={`tl-${job.id}`} className="timeline-dot relative mb-8 last:mb-0" data-era={job.era}>
       <p className="text-[13.5px] text-mute">
         {job.when} · {job.place}
       </p>
