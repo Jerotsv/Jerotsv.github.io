@@ -35,7 +35,7 @@ export function Hero({ t, lang }: { t: Content; lang: Lang }) {
           </a>
           <a href={contact.linkedin} target="_blank" rel="noopener" className={btnGhost}>LinkedIn</a>
           <a href={contact.github} target="_blank" rel="noopener" className={btnGhost}>GitHub</a>
-          <a href={`mailto:${contact.email}`} className={btnGhost}>{t.hero.write}</a>
+          <a href="#contacto" className={btnGhost}>{t.hero.write}</a>
         </div>
 
         <Spine t={t} />

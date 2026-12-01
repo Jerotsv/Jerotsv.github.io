@@ -90,7 +90,7 @@ const es: Content = {
     quote:
       '15 años liderando equipos, gestionando recursos y optimizando procesos en retail y comercial. Hoy aplico esa experiencia a diseñar y desarrollar productos web centrados en el usuario.',
     lead: 'Desarrollador full stack junior especializado en UX/UI. Diseño y desarrollo productos web trabajando con IA en todo el ciclo: diseño, código, tests y revisión.',
-    write: 'Escríbeme',
+    write: 'Contacto',
   },
   spine: [
     { year: '2006', label: 'Grupo KAT', detail: 'Montaje y ventas' },
@@ -273,7 +273,7 @@ const en: Content = {
     quote:
       '15 years leading teams, managing resources and optimising processes in retail and sales. Today I apply that experience to designing and building user-centred web products.',
     lead: 'Junior full stack developer specialised in UX/UI. I design and build web products working with AI across the whole cycle: design, code, tests and review.',
-    write: 'Email me',
+    write: 'Contact',
   },
   spine: [
     { year: '2006', label: 'Grupo KAT', detail: 'Installation and sales' },
