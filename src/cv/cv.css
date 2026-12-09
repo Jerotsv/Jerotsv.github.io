@@ -51,11 +51,11 @@ h2.next { margin-top: 6.5mm; }
 ul { margin-left: 3.6mm; }
 li, .job p { font-size: 8.3pt; line-height: 1.62; color: var(--txt2); margin-bottom: 1.9mm; }
 li strong { color: var(--txt); font-weight: 500; }
-.proj { display: grid; grid-template-columns: 1fr 1fr; gap: 3.5mm; }
-.proj > div { border: 1px solid var(--rule); border-radius: 2mm; padding: 3.4mm 3.6mm; }
+.proj { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 3mm; }
+.proj > div { border: 1px solid var(--rule); border-radius: 2mm; padding: 3mm 3.2mm; }
 .proj b { font-size: 9pt; display: block; }
 .proj p { font-size: 7.8pt; line-height: 1.4; color: var(--txt2); margin-top: .6mm; }
-.proj .u { font-size: 7.5pt; color: var(--tld); margin-top: 1mm; display: block; }
+.proj .u { font-size: 7.5pt; color: var(--tld); margin-top: 1mm; display: block; overflow-wrap: break-word; }
 .proj .wide { grid-column: 1 / -1; font-size: 7.8pt; color: var(--txt2); }
 
 .side h3 { font-size: 8.5pt; font-weight: 500; color: var(--txt2); margin: 2.6mm 0 1.4mm; }

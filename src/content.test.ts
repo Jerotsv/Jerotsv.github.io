@@ -86,3 +86,19 @@ describe('enlaces y contacto', () => {
     expect(pdfFileName).toMatch(/^[\x20-\x7E]+\.pdf$/)
   })
 })
+
+describe('Sombra en el portfolio', () => {
+  it.each(['es', 'en'] as const)('tiene caso de estudio con problema, decisiones y resultado (%s)', (lang) => {
+    const p = content[lang].projects.main[0]
+    expect(p.id).toBe('sombra')
+    expect(p.caseStudy?.sections.length).toBeGreaterThanOrEqual(4)
+    for (const s of p.caseStudy!.sections) {
+      expect(s.h.trim()).not.toBe('')
+      expect(s.p.length).toBeGreaterThan(0)
+    }
+  })
+
+  it('en el PDF aparece con su dirección corta', () => {
+    expect(content.es.projects.main[0].pdfUrl).toBe('jerotsv.github.io/sombra')
+  })
+})

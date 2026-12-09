@@ -18,4 +18,11 @@ describe('hoja del CV (PDF)', () => {
     const { container } = render(<CvPage t={content.es} />)
     expect(container.textContent).not.toMatch(/\+34|\b[6789]\d{8}\b/)
   })
+
+  it('las direcciones de los proyectos solo se parten por las barras', () => {
+    const { container } = render(<CvPage t={content.es} />)
+    const sombra = [...container.querySelectorAll('.proj .u')].find((u) => u.textContent === 'jerotsv.github.io/sombra')!
+    expect(sombra).toBeTruthy()
+    expect(sombra.querySelectorAll('wbr')).toHaveLength(1)
+  })
 })

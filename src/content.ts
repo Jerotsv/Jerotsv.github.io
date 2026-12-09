@@ -28,14 +28,21 @@ export interface Job {
   summary?: string
 }
 
+export interface CaseStudy {
+  /** Texto del botón que abre el caso de estudio. */
+  open: string
+  sections: { h: string; p: string[] }[]
+}
+
 export interface Project {
-  id: 'fstudio' | 'tostado'
+  id: 'sombra' | 'fstudio' | 'tostado'
   title: string
   description: string
   pdfDescription: string
   stack: string[]
   links: { label: string; href: string }[]
   pdfUrl: string
+  caseStudy?: CaseStudy
 }
 
 export interface MiniProject {
@@ -209,6 +216,36 @@ const es: Content = {
     prev: 'Captura anterior',
     next: 'Captura siguiente',
     main: [
+      {
+        id: 'sombra',
+        title: 'Sombra',
+        description:
+          'App web para ir andando por la sombra: eliges destino y hora, y calcula el camino con más sombra con la altura de los edificios del Catastro y el arbolado de Madrid. Se instala en el móvil y está en español e inglés.',
+        pdfDescription: 'App web de rutas a pie por la sombra en Madrid. React, TypeScript, MapLibre y datos abiertos.',
+        stack: ['React', 'TypeScript', 'MapLibre', 'Tailwind', 'Vite', 'PWA', 'Vitest'],
+        links: [
+          { label: 'Abrir la app', href: 'https://jerotsv.github.io/sombra/' },
+          { label: 'Ver código', href: 'https://github.com/Jerotsv/sombra' },
+        ],
+        pdfUrl: 'jerotsv.github.io/sombra',
+        caseStudy: {
+          open: 'Caso de estudio',
+          sections: [
+            { h: 'El problema', p: ['En verano, en Madrid, ir andando a las seis de la tarde por la acera del sol se nota. Los navegadores te dan el camino más corto, no el más fresco, y no saben qué acera está a la sombra a esa hora.'] },
+            { h: 'Qué hice', p: ['La diseñé y desarrollé de principio a fin: búsqueda de datos abiertos, diseño de la interfaz pensado para el móvil, el motor que calcula sombras y rutas, y la publicación como app instalable.'] },
+            { h: 'Cómo funciona', p: ['Con la fecha y la hora calcula la posición del sol. Cada edificio del Catastro proyecta su sombra según su número de plantas, y cada árbol del inventario municipal, la de su copa. Revisa cada calle por las dos aceras y busca el camino que menos sol te da, sin alargarlo más de un 30 %.'] },
+            {
+              h: 'Decisiones',
+              p: [
+                'Todo se calcula en el navegador, en segundo plano: sin servidor, sin coste de mantenimiento y sin enviar tu ubicación a nadie.',
+                'Los datos de Madrid se preparan cada mes con GitHub Actions y se sirven en teselas pequeñas: solo se descarga la zona de tu ruta.',
+                'La interfaz va directa a lo que importa: qué parte del camino va a la sombra y cuánto tiempo más cuesta frente a la ruta más corta.',
+              ],
+            },
+            { h: 'Probarla en la calle', p: ['Al usarla en el móvil aparecieron fallos que en el ordenador no se veían: el GPS que tarda dentro de casa, un buscador que no respondía y un encuadre que tapaba la ruta. Cada uno se reprodujo primero con un test y después se arregló. Tiene más de 130 tests, que se ejecutan antes de cada publicación.'] },
+          ],
+        },
+      },
       {
         id: 'fstudio',
         title: 'F·STUDIO by Forestadent',
@@ -415,6 +452,36 @@ const en: Content = {
     prev: 'Previous screenshot',
     next: 'Next screenshot',
     main: [
+      {
+        id: 'sombra',
+        title: 'Sombra',
+        description:
+          "Web app for walking in the shade: pick a destination and a time, and it finds the shadiest way using building heights from Spain's land registry and Madrid's street trees. Installable on mobile, in Spanish and English.",
+        pdfDescription: 'Web app for shady walking routes in Madrid. React, TypeScript, MapLibre and open data.',
+        stack: ['React', 'TypeScript', 'MapLibre', 'Tailwind', 'Vite', 'PWA', 'Vitest'],
+        links: [
+          { label: 'Open the app', href: 'https://jerotsv.github.io/sombra/' },
+          { label: 'View code', href: 'https://github.com/Jerotsv/sombra' },
+        ],
+        pdfUrl: 'jerotsv.github.io/sombra',
+        caseStudy: {
+          open: 'Case study',
+          sections: [
+            { h: 'The problem', p: ['In a Madrid summer, walking at six in the evening on the sunny side of the street is hard. Navigation apps give you the shortest way, not the coolest one, and they do not know which side is in the shade at that time.'] },
+            { h: 'What I did', p: ['I designed and built it end to end: finding open data, a mobile-first interface, the engine that computes shade and routes, and publishing it as an installable app.'] },
+            { h: 'How it works', p: ['From the date and time it works out where the sun is. Every building in the land registry casts a shadow based on its number of floors, and every tree in the city inventory casts the shadow of its crown. It checks both sidewalks of every street and finds the way with the least sun, never more than 30 % longer.'] },
+            {
+              h: 'Decisions',
+              p: [
+                'Everything runs in the browser, in the background: no server, no running costs, and your location is never sent anywhere.',
+                'Madrid data is prepared every month with GitHub Actions and served in small tiles: only the area around your route is downloaded.',
+                'The interface goes straight to what matters: how much of the way is in the shade and how much longer it takes than the shortest route.',
+              ],
+            },
+            { h: 'Testing it on the street', p: ['Using it on mobile revealed bugs I never saw on the computer: GPS that is slow indoors, a search that did not answer and a map that hid the route. Each one was first reproduced with a test and then fixed. It has more than 130 tests, which run before every release.'] },
+          ],
+        },
+      },
       {
         id: 'fstudio',
         title: 'F·STUDIO by Forestadent',

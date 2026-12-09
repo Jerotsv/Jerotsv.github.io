@@ -1,3 +1,4 @@
+import { Fragment } from 'react'
 import foto from '../assets/foto.jpg'
 import { contact, type Content, type Job } from '../content'
 import { Rich } from '../lib/rich'
@@ -59,7 +60,8 @@ export function CvPage({ t }: { t: Content }) {
               <div key={p.id}>
                 <b>{p.title}</b>
                 <p>{p.pdfDescription}</p>
-                <span className="u">{p.pdfUrl}</span>
+                {/* Solo se puede partir por las barras, no a mitad de palabra. */}
+                <span className="u">{p.pdfUrl.split('/').map((part, i) => (i ? <Fragment key={i}>/<wbr />{part}</Fragment> : part))}</span>
               </div>
             ))}
             <div className="wide">{t.projects.othersPdf}</div>

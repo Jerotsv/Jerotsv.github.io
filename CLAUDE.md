@@ -35,9 +35,9 @@ Si añades una regla de contenido nueva, añádela también como test.
 - Titular: "Full Stack Developer Junior · UX/UI". El foco es UX/UI.
 - "Actualidad" con mayúscula. Fechas tomadas del CV original del autor.
 
-## Próximo cambio previsto
+## Sombra (proyecto destacado)
 
-Añadir **Sombra** (https://github.com/Jerotsv/sombra, rutas a pie por la sombra) como **primer** proyecto destacado, con su caso de estudio, cuando esté terminada.
+Sombra (https://jerotsv.github.io/sombra, repositorio `Jerotsv/sombra`) es el **primer** proyecto: tarjeta a todo el ancho con tres capturas de móvil y un caso de estudio desplegable (`caseStudy` en `content.ts`). Las capturas se regeneran con `node scripts/capture-sombra.mjs` desde la app publicada (ruta Sol → Prado, 15 de julio a las 18:30). En el PDF los tres proyectos van en tres columnas para que siga cabiendo en una página.
 
 ## Commits
 
