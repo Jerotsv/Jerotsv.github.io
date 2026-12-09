@@ -3,6 +3,7 @@
 // Rutas de ejemplo el 15 de julio a las 18:30 (cuando más se nota la sombra):
 // Puerta del Sol → Museo del Prado (Madrid) y Catedral → Plaza de España (Sevilla, beta).
 import { chromium } from 'playwright'
+import { saveWebp } from './webp.mjs'
 
 const URL = 'https://jerotsv.github.io/sombra/'
 const SOL = [-3.7035, 40.4169]
@@ -42,8 +43,9 @@ async function open({ from, to, here = from.p, threeD = false }) {
 }
 
 const shot = async (page, name) => {
-  await page.screenshot({ path: `src/assets/${name}.jpg`, type: 'jpeg', quality: 82 })
-  console.log(`✓ src/assets/${name}.jpg`)
+  // En la web se ven a unos 160 px de ancho: 360 px basta también en pantallas retina.
+  await saveWebp(page, await page.screenshot(), `src/assets/${name}.webp`, 360)
+  console.log(`✓ src/assets/${name}.webp`)
 }
 
 const madrid = { from: { label: 'Puerta del Sol', p: SOL }, to: { label: 'Museo del Prado', p: PRADO } }

@@ -50,3 +50,13 @@ describe('contador de visitas (GoatCounter)', () => {
     expect(() => track('cv-download-es')).not.toThrow()
   })
 })
+
+describe('código de GoatCounter', () => {
+  it('solo acepta un subdominio (nada que cambie la dirección del script)', async () => {
+    const { validCode } = await import('./analytics')
+    expect(validCode('jerotsv-portfolio')).toBe(true)
+    expect(validCode('evil.com/x')).toBe(false)
+    expect(validCode('a@b')).toBe(false)
+    expect(validCode(undefined)).toBe(false)
+  })
+})

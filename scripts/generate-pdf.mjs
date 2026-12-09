@@ -16,7 +16,8 @@ try {
     await page.evaluate(() => document.fonts.ready)
 
     // Si el contenido no cabe en un A4, fallamos en vez de publicar un PDF cortado.
-    // Se mide el contenido visible más bajo (elementos sin hijos: textos, chips, bordes de tarjeta)
+    // Se mide el contenido visible más bajo (elementos sin hijos: textos, chips, bordes de tarjeta).
+    // No vale comparar scrollHeight de la hoja: cuenta también el relleno vacío de los bloques.
     // y se exige un margen inferior mínimo de 6 mm dentro del A4.
     const overflow = await page.evaluate(() => {
       const sheet = document.querySelector('.page')

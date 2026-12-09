@@ -1,3 +1,4 @@
+# Comprueba el código, construye la web, genera los CV en PDF y publica en GitHub Pages.
 name: Deploy
 
 on:
@@ -5,27 +6,35 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Por defecto, solo leer. Cada trabajo pide lo que necesita.
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
-  cancel-in-progress: true
+  # Una publicación en marcha no se corta a medias: la siguiente espera.
+  cancel-in-progress: false
 
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      - name: Tipos y revisión del código
+        run: npm run typecheck && npm run lint
       - name: Tests (si fallan, no se publica)
         run: npm test
+      - name: Navegador para los PDF (en caché)
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
       - run: npx playwright install --with-deps chromium
       - run: npm run build
         env:
@@ -38,6 +47,10 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

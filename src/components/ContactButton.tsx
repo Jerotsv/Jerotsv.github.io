@@ -7,7 +7,8 @@ import { btnGhost } from './ui'
  * (muy habitual: usa Gmail u Outlook en el navegador), copia el email y lo muestra en un aviso.
  */
 export function ContactButton({ t }: { t: Content }) {
-  const [shown, setShown] = useState(false)
+  // 'copied': copiado al portapapeles; 'shown': no se pudo copiar, solo se enseña.
+  const [shown, setShown] = useState<false | 'copied' | 'shown'>(false)
 
   useEffect(() => {
     if (!shown) return
@@ -16,8 +17,9 @@ export function ContactButton({ t }: { t: Content }) {
   }, [shown])
 
   const onClick = () => {
-    navigator.clipboard?.writeText(contact.email).catch(() => {})
-    setShown(true)
+    const copy = navigator.clipboard?.writeText(contact.email)
+    if (!copy) return setShown('shown')
+    copy.then(() => setShown('copied'), () => setShown('shown'))
   }
 
   return (
@@ -34,12 +36,12 @@ export function ContactButton({ t }: { t: Content }) {
       >
         {shown && (
           <>
-            <p className="font-medium text-fg">{t.hero.copied}</p>
+            <p className="font-medium text-fg">{shown === 'copied' ? t.hero.copied : t.hero.email}</p>
             <p className="mt-0.5 text-mute">
               <a href={`mailto:${contact.email}`} className="text-teal underline-offset-4 hover:underline">
                 {contact.email}
-              </a>{' '}
-              · {t.hero.copiedHint}
+              </a>
+              {shown === 'copied' && <> · {t.hero.copiedHint}</>}
             </p>
           </>
         )}

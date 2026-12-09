@@ -6,6 +6,9 @@ import type { Content } from '../content'
  * (círculo relleno) se arrastra entre etapas y se ajusta a la más cercana al soltarlo. También se puede pulsar
  * un punto o un nombre, y usar el teclado sobre el tirador (flechas, Inicio, Fin).
  */
+/** Movimiento horizontal (px) a partir del cual un toque con el dedo se considera arrastre. */
+const DRAG_PX = 8
+
 export function Journey({ t }: { t: Content }) {
   const stages = t.spine
   const last = stages.length - 1
@@ -54,23 +57,46 @@ export function Journey({ t }: { t: Content }) {
 
   // Ref y no estado: los eventos de puntero pueden llegar antes de que React vuelva a renderizar.
   const draggingRef = useRef(false)
+  /**
+   * Con el dedo, tocar la pista no mueve nada todavía: puede que quieras desplazar la página.
+   * Solo cuenta como arrastre si el dedo se mueve en horizontal; un toque sin moverse elige la etapa.
+   */
+  const touchStart = useRef<{ x: number; y: number } | null>(null)
 
-  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
-    if (e.button !== 0) return
-    e.currentTarget.setPointerCapture(e.pointerId)
+  const startDrag = (e: PointerEvent) => {
+    try { (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId) } catch { /* sin puntero real */ }
     draggingRef.current = true
     follow(e)
   }
+  const onPointerDown = (e: PointerEvent<HTMLDivElement>) => {
+    if (e.button !== 0) return
+    if (e.pointerType === 'touch' || e.pointerType === 'pen') { touchStart.current = { x: e.clientX, y: e.clientY }; return }
+    startDrag(e)
+  }
   const onPointerMove = (e: PointerEvent) => {
+    const t0 = touchStart.current
+    if (t0 && !draggingRef.current) {
+      const dx = Math.abs(e.clientX - t0.x)
+      if (dx > DRAG_PX && dx > Math.abs(e.clientY - t0.y)) { touchStart.current = null; startDrag(e) }
+      return
+    }
     if (draggingRef.current) follow(e)
   }
-  const endDrag = (e: PointerEvent) => {
+  const finish = () => {
+    draggingRef.current = false
+    touchStart.current = null
+    setDragX(null)
+  }
+  const onPointerUp = (e: PointerEvent) => {
+    if (touchStart.current) { follow(e); finish(); return } // un toque: elige la etapa tocada
     if (!draggingRef.current) return
     follow(e)
-    draggingRef.current = false
-    setDragX(null)
+    finish()
     handleRef.current?.focus({ preventScroll: true })
   }
+  // Si el navegador se queda el gesto (p. ej. para desplazar la página), no se salta a ninguna etapa:
+  // el tirador vuelve a la que estaba elegida.
+  const onPointerCancel = () => finish()
 
   const onKeyDown = (e: KeyboardEvent) => {
     const next = { ArrowRight: Math.min(active + 1, last), ArrowUp: Math.min(active + 1, last), ArrowLeft: Math.max(active - 1, 0), ArrowDown: Math.max(active - 1, 0), Home: 0, End: last }[e.key]
@@ -89,8 +115,8 @@ export function Journey({ t }: { t: Content }) {
         ref={trackRef}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={endDrag}
-        onPointerCancel={endDrag}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerCancel}
         className={`relative touch-pan-y select-none py-3 ${dragging ? 'cursor-grabbing' : 'cursor-pointer'}`}
       >
         {/* Raíl: la línea va del primer al último punto; cada punto es una etapa. */}
@@ -163,8 +189,8 @@ export function Journey({ t }: { t: Content }) {
 
       <div
         key={stage.id}
+        // Sin aria-live: el tirador ya anuncia la etapa (aria-valuetext); si no, se oiría dos veces.
         role="region"
-        aria-live="polite"
         aria-label={`${stage.label}, ${stage.range}`}
         className="mt-5 animate-[stage-in_.25s_ease-out] rounded-xl border border-line bg-ink-800/60 px-4 py-4 motion-reduce:animate-none sm:px-5"
       >

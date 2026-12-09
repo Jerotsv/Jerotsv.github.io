@@ -8,9 +8,12 @@ declare global {
 }
 
 const code = import.meta.env.VITE_GOATCOUNTER_CODE as string | undefined
+/** El código es un subdominio: solo letras, números y guiones (nada que pueda cambiar la dirección). */
+export const validCode = (c: string | undefined): c is string => !!c && /^[a-z0-9-]{1,63}$/i.test(c)
+const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/
 
 export function loadAnalytics() {
-  if (!code || window.location.hostname === 'localhost') return
+  if (!validCode(code) || LOCAL.test(window.location.hostname)) return
   const s = document.createElement('script')
   s.async = true
   s.src = 'https://gc.zgo.at/count.js'

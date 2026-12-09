@@ -42,6 +42,8 @@ export interface Project {
   stack: string[]
   links: { label: string; href: string }[]
   pdfUrl: string
+  /** Texto alternativo de cada captura, en el mismo orden que las imágenes (Projects.tsx). */
+  shots: string[]
   caseStudy?: CaseStudy
 }
 
@@ -82,9 +84,9 @@ export interface EducationItem {
 }
 
 export interface Content {
-  meta: { title: string; htmlLang: string }
+  meta: { title: string }
   nav: { trajectory: string; projects: string; stack: string; education: string; contact: string; download: string; downloadShort: string; langLabel: string }
-  hero: { role: string; quote: string; lead: string; write: string; copied: string; copiedHint: string }
+  hero: { role: string; quote: string; lead: string; write: string; copied: string; copiedHint: string; email: string }
   journey: { label: string; cta: string }
   spine: Stage[]
   trajectory: { title: string; jobs: Job[]; education: { when: string; title: string; detail: string; items: string[] } }
@@ -96,7 +98,7 @@ export interface Content {
 }
 
 const es: Content = {
-  meta: { title: 'Jerónimo Tostado · Full Stack Developer Junior', htmlLang: 'es' },
+  meta: { title: 'Jerónimo Tostado · Full Stack Developer Junior' },
   nav: {
     trajectory: 'Trayectoria',
     projects: 'Proyectos',
@@ -115,13 +117,14 @@ const es: Content = {
     write: 'Contacto',
     copied: 'Email copiado',
     copiedHint: 'pégalo en tu correo si no se ha abierto solo.',
+    email: 'Mi correo',
   },
   journey: { label: 'Etapas de mi trayectoria', cta: 'Ver detalle' },
   spine: [
     {
       id: 'kat', era: 'retail', year: '2006', label: 'Grupo KAT',
       range: '2006 – 2016', duration: '10 años', role: 'Agente comercial · Montador-conductor',
-      points: ['Captación de PYMES y grandes cuentas', 'Proyectos llave en mano para oficinas', 'Montaje y reparto a nivel nacional'],
+      points: ['Captación de pymes y grandes cuentas', 'Proyectos llave en mano para oficinas', 'Montaje y reparto a nivel nacional'],
       target: 'tl-kat',
     },
     {
@@ -206,7 +209,7 @@ const es: Content = {
         bullets: [],
         pdfBullets: [],
         summary:
-          'Venta de mobiliario y proyectos llave en mano para oficinas, captación de PYMES y grandes cuentas. Antes, montaje y reparto a nivel nacional.',
+          'Venta de mobiliario y proyectos llave en mano para oficinas, captación de pymes y grandes cuentas. Antes, montaje y reparto a nivel nacional.',
       },
     ],
   },
@@ -228,6 +231,7 @@ const es: Content = {
           { label: 'Ver código', href: 'https://github.com/Jerotsv/sombra' },
         ],
         pdfUrl: 'jerotsv.github.io/sombra',
+        shots: ['Sombra: ruta de Sol al Prado con el 45 % a la sombra y la sugerencia de salir más tarde para ir más a la sombra', 'Sombra: navegando en 3D, con el mapa girado hacia donde miras', 'Sombra: ruta en Sevilla con datos de OpenStreetMap (beta) y las fuentes de agua cercanas'],
         caseStudy: {
           open: 'Caso de estudio',
           sections: [
@@ -257,6 +261,7 @@ const es: Content = {
         stack: ['Laravel', 'Livewire', 'Tailwind', 'Vite'],
         links: [{ label: 'Ver web', href: 'https://forestadent.studio/' }],
         pdfUrl: 'forestadent.studio',
+        shots: ['F·STUDIO: portada de la web'],
       },
       {
         id: 'tostado',
@@ -267,6 +272,7 @@ const es: Content = {
         stack: ['Vue 3', 'Supabase', 'Cloudinary', 'Tailwind', 'Netlify'],
         links: [{ label: 'Ver código', href: 'https://github.com/Jerotsv/tostado-sanchez' }],
         pdfUrl: 'github.com/Jerotsv/tostado-sanchez',
+        shots: ['Tostado Sánchez: portada del libro de historias', 'Tostado Sánchez: pantalla de acceso', 'Tostado Sánchez: formulario para escribir una historia'],
       },
     ],
     others: [
@@ -334,7 +340,7 @@ const es: Content = {
 }
 
 const en: Content = {
-  meta: { title: 'Jerónimo Tostado · Junior Full Stack Developer', htmlLang: 'en' },
+  meta: { title: 'Jerónimo Tostado · Junior Full Stack Developer' },
   nav: {
     trajectory: 'Career',
     projects: 'Projects',
@@ -353,6 +359,7 @@ const en: Content = {
     write: 'Contact',
     copied: 'Email copied',
     copiedHint: "paste it into your email if it didn't open on its own.",
+    email: 'My email',
   },
   journey: { label: 'Stages of my career', cta: 'See details' },
   spine: [
@@ -364,7 +371,7 @@ const en: Content = {
     },
     {
       id: 'mercadona', era: 'retail', year: '2016', label: 'Mercadona',
-      range: '2016 – 2024', duration: '8 years', role: 'Store manager (A and B)',
+      range: '2016 – 2024', duration: '8 years', role: 'Store Manager (A and B)',
       points: ['Team of 25 people', 'Planning, stock and ordering', 'Process optimisation'],
       target: 'tl-mercadona',
     },
@@ -466,12 +473,13 @@ const en: Content = {
           { label: 'View code', href: 'https://github.com/Jerotsv/sombra' },
         ],
         pdfUrl: 'jerotsv.github.io/sombra',
+        shots: ['Sombra: route from Sol to the Prado with 45% in the shade and the suggestion to leave later for more shade', 'Sombra: navigating in 3D, with the map turned to face where you are looking', 'Sombra: route in Seville with OpenStreetMap data (beta) and the nearby drinking fountains'],
         caseStudy: {
           open: 'Case study',
           sections: [
             { h: 'The problem', p: ['In a Madrid summer, walking at six in the evening on the sunny side of the street is hard. Navigation apps give you the shortest way, not the coolest one, and they do not know which side is in the shade at that time.'] },
             { h: 'What I did', p: ['I designed and built it end to end: finding open data, a mobile-first interface, the engine that computes shade and routes, and publishing it as an installable app.'] },
-            { h: 'How it works', p: ['From the date and time it works out where the sun is. Every building in the land registry casts a shadow based on its number of floors, and every tree in the city inventory casts the shadow of its crown. It checks both sidewalks of every street and finds the way with the least sun, never more than 30 % longer.', 'It also tells you when to leave: it works out the same route every half hour and, if waiting pays off, suggests it ("If you leave at 21:00, 85% of the way will be in the shade"). Later is not always better: as the sun moves, the shade falls on other sidewalks.', 'Outside Madrid it downloads buildings and trees from OpenStreetMap, only for the area around your route. When a building has no height, it estimates one from the buildings around it, and the app says the data is estimated.'] },
+            { h: 'How it works', p: ['From the date and time it works out where the sun is. Every building in the land registry casts a shadow based on its number of floors, and every tree in the city inventory casts the shadow of its crown. It checks both sidewalks of every street and finds the way with the least sun, never more than 30% longer.', 'It also tells you when to leave: it works out the same route every half hour and, if waiting pays off, suggests it ("If you leave at 21:00, 85% of the way will be in the shade"). Later is not always better: as the sun moves, the shade falls on other sidewalks.', 'Outside Madrid it downloads buildings and trees from OpenStreetMap, only for the area around your route. When a building has no height, it estimates one from the buildings around it, and the app says the data is estimated.'] },
             {
               h: 'Decisions',
               p: [
@@ -482,7 +490,7 @@ const en: Content = {
               ],
             },
             { h: 'Guiding you on the street', p: ['When you start the route, the map turns to face where you are looking and your position shows a beam, as in navigation apps. If you leave the way it tells you and recalculates from where you are; when you arrive it sums up the time and the shade, and the screen stays on in the meantime. A 3D view of the buildings is optional.'] },
-            { h: 'Testing it on the street', p: ['Using it on mobile revealed bugs I never saw on the computer: GPS that is slow indoors, a search that did not answer, a map that hid the route and a shade layer that looked like a black box in dark mode. Each one was first reproduced with a test and then fixed. It has more than 200 tests, which run before every release.'] },
+            { h: 'Testing it on the street', p: ['Using it on mobile revealed bugs I never saw on the computer: GPS that is slow indoors, a search box that didn’t respond, a map that hid the route and a shade layer that looked like a black box in dark mode. Each one was first reproduced with a test and then fixed. It has more than 200 tests, which run before every release.'] },
           ],
         },
       },
@@ -495,6 +503,7 @@ const en: Content = {
         stack: ['Laravel', 'Livewire', 'Tailwind', 'Vite'],
         links: [{ label: 'Visit site', href: 'https://forestadent.studio/' }],
         pdfUrl: 'forestadent.studio',
+        shots: ['F·STUDIO: website home page'],
       },
       {
         id: 'tostado',
@@ -505,6 +514,7 @@ const en: Content = {
         stack: ['Vue 3', 'Supabase', 'Cloudinary', 'Tailwind', 'Netlify'],
         links: [{ label: 'View code', href: 'https://github.com/Jerotsv/tostado-sanchez' }],
         pdfUrl: 'github.com/Jerotsv/tostado-sanchez',
+        shots: ['Tostado Sánchez: story book home page', 'Tostado Sánchez: sign-in screen', 'Tostado Sánchez: form to write a story'],
       },
     ],
     others: [

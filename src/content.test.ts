@@ -20,6 +20,9 @@ function strings(v: unknown): string[] {
 
 const all = [...strings(content.es), ...strings(content.en), ...strings(contact)]
 
+/** Nombres de herramientas y empresas de IA que no deben aparecer (en cualquier mayúscula o minúscula). */
+export const AI_NAMES = /\b(chat ?gpt|gpt-?\d|openai|claude|anthropic|copilot|cursor|gemini|bard|midjourney|perplexity|mistral|llama|deepseek|grok|windsurf|v0\.dev|lovable|bolt\.new)\b/i
+
 describe('contenido ES/EN', () => {
   it('español e inglés tienen exactamente la misma estructura', () => {
     expect(shape(content.en)).toEqual(shape(content.es))
@@ -53,7 +56,7 @@ describe('reglas de contenido', () => {
   })
 
   it('no se nombran herramientas concretas de IA', () => {
-    for (const s of all) expect(s, s).not.toMatch(/\b(ChatGPT|Claude|Copilot|Cursor|Gemini|Midjourney)\b/)
+    for (const s of all) expect(s, s).not.toMatch(AI_NAMES)
   })
 
   it('el titular es el acordado y pone el foco en UX/UI', () => {

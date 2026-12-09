@@ -1,27 +1,21 @@
 import { useId, useState } from 'react'
-import sombraRuta from '../assets/sombra-ruta.jpg'
-import sombraNav from '../assets/sombra-navegacion.jpg'
-import sombraSevilla from '../assets/sombra-sevilla.jpg'
-import fstudio from '../assets/fstudio.jpg'
+import sombraRuta from '../assets/sombra-ruta.webp'
+import sombraNav from '../assets/sombra-navegacion.webp'
+import sombraSevilla from '../assets/sombra-sevilla.webp'
+import fstudio from '../assets/fstudio.webp'
 import tsHistorias from '../assets/ts-historias.webp'
-import tsLogin from '../assets/ts-login.jpg'
+import tsLogin from '../assets/ts-login.webp'
 import tsEscribir from '../assets/ts-escribir.webp'
 import type { Content, MiniProject, Project } from '../content'
 import { btnPrimary, Chip, Section, Tag } from './ui'
 
-const shots = {
-  sombra: [
-    { src: sombraRuta, alt: 'Sombra: ruta de Sol al Prado con el 45 % a la sombra y la sugerencia de salir más tarde para ir más a la sombra' },
-    { src: sombraNav, alt: 'Sombra: navegando en 3D, con el mapa girado hacia donde miras' },
-    { src: sombraSevilla, alt: 'Sombra: ruta en Sevilla con datos de OpenStreetMap (beta) y las fuentes de agua cercanas' },
-  ],
-  fstudio: [{ src: fstudio, alt: 'F·STUDIO: portada de la web' }],
-  tostado: [
-    { src: tsHistorias, alt: 'Tostado Sánchez: portada del libro de historias' },
-    { src: tsLogin, alt: 'Tostado Sánchez: pantalla de acceso' },
-    { src: tsEscribir, alt: 'Tostado Sánchez: formulario para escribir una historia' },
-  ],
+/** Capturas de cada proyecto; sus textos alternativos están en content.ts (shots), en cada idioma. */
+const SHOTS: Record<Project['id'], string[]> = {
+  sombra: [sombraRuta, sombraNav, sombraSevilla],
+  fstudio: [fstudio],
+  tostado: [tsHistorias, tsLogin, tsEscribir],
 }
+const imagesOf = (p: Project) => SHOTS[p.id].map((src, i) => ({ src, alt: p.shots[i] }))
 
 export function Projects({ t }: { t: Content }) {
   return (
@@ -45,7 +39,7 @@ export function Projects({ t }: { t: Content }) {
  * y tiene un caso de estudio desplegable.
  */
 function FeaturedCard({ project }: { project: Project }) {
-  const images = shots[project.id]
+  const images = imagesOf(project)
   const cs = project.caseStudy!
   const [open, setOpen] = useState(false)
   const titleId = useId()
@@ -96,8 +90,8 @@ function FeaturedCard({ project }: { project: Project }) {
           ))}
         </div>
       </div>
-      {open && (
-        <div id={panelId} className="grid gap-x-10 gap-y-6 border-t border-line px-5 py-6 md:grid-cols-2 md:px-7">
+      {/* Siempre en la página (oculto si está cerrado): así aria-controls apunta a algo que existe. */}
+      <div id={panelId} hidden={!open} className="grid gap-x-10 gap-y-6 border-t border-line px-5 py-6 md:grid-cols-2 md:px-7">
           {cs.sections.map((s) => (
             <section key={s.h}>
               <h4 className="font-bold">{s.h}</h4>
@@ -110,14 +104,13 @@ function FeaturedCard({ project }: { project: Project }) {
               )}
             </section>
           ))}
-        </div>
-      )}
+      </div>
     </article>
   )
 }
 
 function ProjectCard({ project, t }: { project: Project; t: Content }) {
-  const images = shots[project.id]
+  const images = imagesOf(project)
   const [index, setIndex] = useState(0)
   const go = (delta: number) => setIndex((i) => (i + delta + images.length) % images.length)
   const titleId = useId()
@@ -128,17 +121,19 @@ function ProjectCard({ project, t }: { project: Project; t: Content }) {
         <img src={images[index].src} alt={images[index].alt} loading="lazy" className="size-full object-cover object-top" />
         {images.length > 1 && (
           <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-2 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2.5 pt-8">
-            <div className="flex gap-1.5" role="tablist" aria-label={t.projects.gallery}>
+            <div className="flex" role="group" aria-label={t.projects.gallery}>
               {images.map((img, i) => (
                 <button
                   key={img.alt}
                   type="button"
-                  role="tab"
-                  aria-selected={i === index}
+                  aria-current={i === index ? 'true' : undefined}
                   aria-label={img.alt}
                   onClick={() => setIndex(i)}
-                  className={`h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-teal' : 'w-1.5 bg-white/50 hover:bg-white/80'}`}
-                />
+                  className="group grid h-6 min-w-6 place-items-center px-0.5"
+                >
+                  {/* El punto es pequeño, pero la zona que se puede pulsar mide 24 px. */}
+                  <span aria-hidden="true" className={`block h-1.5 rounded-full transition-all ${i === index ? 'w-6 bg-teal' : 'w-1.5 bg-white/50 group-hover:bg-white/80'}`} />
+                </button>
               ))}
             </div>
             <div className="flex gap-1.5">
@@ -187,7 +182,7 @@ function Mini({ item }: { item: MiniProject }) {
   return (
     <div className="rounded-xl border border-line px-[18px] py-4">
       <Tag tone={item.kind === 'ai' ? 'ai' : 'teal'}>{item.tag}</Tag>
-      <h4 className="mt-2 font-bold">{item.title}</h4>
+      <h3 className="mt-2 font-bold">{item.title}</h3>
       <p className="mt-0.5 text-sm text-mute">{item.description}</p>
     </div>
   )

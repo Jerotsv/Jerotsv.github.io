@@ -5,8 +5,9 @@ Web de una sola página en https://jerotsv.github.io (repositorio `Jerotsv/Jerot
 ## Stack y comandos
 
 - Vite 6 con dos entradas (`index.html` = la web, `cv.html` = la hoja A4 del CV), React 18, TypeScript, Tailwind v4 (tokens en `@theme` de `src/index.css`), fuentes de fontsource (Bricolage Grotesque, JetBrains Mono, Newsreader cursiva).
+- `npm run check` = tipos (`typecheck`) + revisión del código (`lint`: ESLint con reglas de accesibilidad jsx-a11y) + tests. Node 22 (`.nvmrc`).
 - `npm test` (Vitest + Testing Library, en `src/**/*.test.ts(x)`) · `npm run dev` · `npm run build` · `npm run pdf` (Playwright imprime `dist/cv-es.pdf` y `dist/cv-en.pdf` y falla si algo se sale del A4 con menos de 6 mm de margen) · `npm run build:all`.
-- Publicación: `.github/workflows/deploy.yml` construye, genera los PDF y publica en GitHub Pages en cada push a `main`. Estadísticas con GoatCounter: la variable de repositorio `GOATCOUNTER_CODE` vale `jerotsv-portfolio` (panel en jerotsv-portfolio.goatcounter.com; Sombra usa el sitio `jerots` de la misma cuenta). Sin la variable, no se carga. No cuenta en localhost. La descarga del CV se registra como evento `cv-download-es`/`-en`.
+- Publicación: `.github/workflows/deploy.yml` construye, genera los PDF y publica en GitHub Pages en cada push a `main`. Estadísticas con GoatCounter: la variable de repositorio `GOATCOUNTER_CODE` vale `jerotsv-portfolio` (panel en jerotsv-portfolio.goatcounter.com; Sombra usa el sitio `jerots` de la misma cuenta). Sin la variable (o si no es un subdominio válido), no se carga. `comprobar.yml` repite las comprobaciones en cada petición de cambio (p. ej. las de Dependabot), sin publicar. No cuenta en localhost. La descarga del CV se registra como evento `cv-download-es`/`-en`.
 
 ## Tests
 
@@ -14,6 +15,7 @@ Norma del autor para todos sus proyectos: **cada cambio va con sus tests y `npm 
 
 - `src/content.test.ts`: ES/EN con la misma estructura, y las reglas de contenido de abajo (sin teléfono, sin «Disponible para incorporación», sin nombres de herramientas de IA, titular, «Actualidad», enlaces https).
 - `src/App.test.tsx`: la web completa en los dos idiomas, anclas que existen, imágenes con `alt`, cambio de idioma, enlace al PDF correcto.
+- `src/components/Journey.test.tsx` (teclado, ratón, dedo: desplazar la página no cambia de etapa) y `Nav.test.tsx` (secciones y scrollspy).
 - `src/cv/CvPage.test.tsx`, `src/lib/lang.test.ts`, `src/seo.test.ts` (noindex y robots.txt).
 - `src/test/setup.ts`: sustitutos de APIs que jsdom no trae. Node 26 tapa el `localStorage` de jsdom; por eso se usa uno en memoria.
 
@@ -21,7 +23,7 @@ Si añades una regla de contenido nueva, añádela también como test.
 
 ## Dónde está cada cosa
 
-- `src/content.ts`: **todo el texto ES/EN** y los datos de contacto. Los cambios de contenido van aquí.
+- `src/content.ts`: **todo el texto ES/EN** (también el texto alternativo de cada captura, `shots`, en el mismo orden que las imágenes de `Projects.tsx`) y los datos de contacto. Los cambios de contenido van aquí.
 - `src/components/`: secciones de la web (Nav con scrollspy, Hero, Journey = línea del tiempo interactiva arrastrable, Trajectory, Projects con galerías, Stack, Education, Footer).
 - `src/cv/`: la hoja A4 del CV (`CvPage.tsx`, `cv.css`).
 - `scripts/generate-pdf.mjs`: genera los PDF. El archivo descargado se llama "Jeronimo Tostado CV.pdf".
@@ -37,7 +39,7 @@ Si añades una regla de contenido nueva, añádela también como test.
 
 ## Sombra (proyecto destacado)
 
-Sombra (https://jerotsv.github.io/sombra, repositorio `Jerotsv/sombra`) es el **primer** proyecto: tarjeta a todo el ancho con tres capturas de móvil (ruta en Madrid, navegación en 3D y Sevilla en beta) y un caso de estudio desplegable (`caseStudy` en `content.ts`). Las capturas se regeneran con `node scripts/capture-sombra.mjs` desde la app publicada (Sol → Prado y Catedral de Sevilla → Plaza de España, 15 de julio a las 18:30). En el PDF los tres proyectos van en tres columnas para que siga cabiendo en una página.
+Sombra (https://jerotsv.github.io/sombra, repositorio `Jerotsv/sombra`) es el **primer** proyecto: tarjeta a todo el ancho con tres capturas de móvil (ruta en Madrid, navegación en 3D y Sevilla en beta) y un caso de estudio desplegable (`caseStudy` en `content.ts`). Las capturas son WebP reducidas al tamaño en que se ven (`scripts/webp.mjs`) y se regeneran con `node scripts/capture-sombra.mjs` desde la app publicada (Sol → Prado y Catedral de Sevilla → Plaza de España, 15 de julio a las 18:30). En el PDF los tres proyectos van en tres columnas para que siga cabiendo en una página.
 
 ## Commits
 

@@ -10,7 +10,7 @@ interface Props {
   onLang: (lang: Lang) => void
 }
 
-const SECTIONS = ['proyectos', 'stack', 'formacion', 'contacto'] as const
+export const SECTIONS = ['trayectoria', 'proyectos', 'stack', 'formacion', 'contacto'] as const
 type SectionId = (typeof SECTIONS)[number]
 
 /** Sección visible ahora mismo: la última cuyo inicio ya ha pasado la mitad superior de la pantalla. */
@@ -50,6 +50,7 @@ function useActiveSection(): SectionId | null {
 export function Nav({ t, lang, onLang }: Props) {
   const active = useActiveSection()
   const labels: Record<SectionId, string> = {
+    trayectoria: t.nav.trajectory,
     proyectos: t.nav.projects,
     stack: t.nav.stack,
     formacion: t.nav.education,
