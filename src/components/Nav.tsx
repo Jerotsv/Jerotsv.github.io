@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { pdfFileName, pdfHref, type Content, type Lang } from '../content'
 import { track } from '../lib/analytics'
 import { Logo } from './Logo'
@@ -47,8 +47,27 @@ function useActiveSection(): SectionId | null {
   return active
 }
 
+/**
+ * En el móvil las secciones van en una barra bajo la cabecera que se desliza de lado.
+ * Al ir bajando por la página, la barra se desplaza sola para que la sección actual se vea siempre.
+ */
+function useKeepInView(active: SectionId | null) {
+  const strip = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = strip.current
+    if (!el || !active || el.scrollWidth <= el.clientWidth) return // en el ordenador cabe todo: nada que hacer
+    const link = el.querySelector<HTMLElement>(`[href="#${active}"]`)
+    if (!link) return
+    const left = link.offsetLeft - (el.clientWidth - link.offsetWidth) / 2
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    el.scrollTo?.({ left: Math.max(0, left), behavior: reduce ? 'auto' : 'smooth' })
+  }, [active])
+  return strip
+}
+
 export function Nav({ t, lang, onLang }: Props) {
   const active = useActiveSection()
+  const strip = useKeepInView(active)
   const labels: Record<SectionId, string> = {
     trayectoria: t.nav.trajectory,
     proyectos: t.nav.projects,
@@ -59,12 +78,16 @@ export function Nav({ t, lang, onLang }: Props) {
 
   return (
     <nav className="sticky top-0 z-10 border-b border-line bg-ink-950/90 backdrop-blur-md">
-      <div className="mx-auto flex h-[60px] max-w-[1040px] items-center justify-between gap-4 px-6">
-        <a href="#top" className="flex items-center gap-2.5 font-bold tracking-tight" aria-label="Jerónimo Tostado">
+      {/* Ordenador: una fila (nombre · secciones · idioma y CV). Móvil: las secciones bajan a una segunda fila. */}
+      <div className="mx-auto flex max-w-[1040px] flex-wrap items-center justify-between gap-x-4 px-6 lg:h-[60px] lg:flex-nowrap">
+        <a href="#top" className="flex h-[60px] items-center gap-2.5 font-bold tracking-tight" aria-label="Jerónimo Tostado">
           <Logo />
           <span className="hidden sm:inline">Jerónimo Tostado</span>
         </a>
-        <div className="hidden gap-6 text-[15px] text-mute lg:flex">
+        <div
+          ref={strip}
+          className="order-last -mx-6 flex w-[calc(100%+3rem)] gap-5 overflow-x-auto border-t border-line px-6 text-[14px] text-mute [scrollbar-width:none] lg:order-none lg:mx-0 lg:w-auto lg:gap-6 lg:overflow-visible lg:border-0 lg:px-0 lg:text-[15px] [&::-webkit-scrollbar]:hidden"
+        >
           {SECTIONS.map((id) => {
             const current = id === active
             return (
@@ -72,12 +95,12 @@ export function Nav({ t, lang, onLang }: Props) {
                 key={id}
                 href={`#${id}`}
                 aria-current={current ? 'location' : undefined}
-                className={`relative py-1 transition-colors hover:text-fg ${current ? 'text-teal' : ''}`}
+                className={`relative flex h-11 shrink-0 items-center whitespace-nowrap transition-colors hover:text-fg lg:h-auto lg:py-1 ${current ? 'text-teal' : ''}`}
               >
                 {labels[id]}
                 <span
                   aria-hidden="true"
-                  className={`absolute inset-x-0 -bottom-[17px] h-0.5 rounded-full bg-teal transition-opacity ${current ? 'opacity-100' : 'opacity-0'}`}
+                  className={`absolute inset-x-0 bottom-0 h-0.5 lg:-bottom-[17px] rounded-full bg-teal transition-opacity ${current ? 'opacity-100' : 'opacity-0'}`}
                 />
               </a>
             )

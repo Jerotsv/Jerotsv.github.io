@@ -28,7 +28,9 @@
 }
 
 @layer base {
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  /* Al saltar a una sección, deja sitio para la cabecera: más alta en el móvil, con la barra de secciones. */
+  html { scroll-behavior: smooth; scroll-padding-top: 116px; }
+  @media (min-width: 64rem) { html { scroll-padding-top: 72px; } }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body { @apply bg-ink-950 text-fg font-sans antialiased; }
   :focus-visible { outline: 2px solid var(--color-teal); outline-offset: 3px; border-radius: 6px; }
