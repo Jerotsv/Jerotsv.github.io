@@ -104,6 +104,8 @@ describe('Sombra en el portfolio', () => {
     expect(text('es')).toMatch(/beta/)
     expect(text('es')).toMatch(/fuentes de agua/)
     expect(text('es')).toMatch(/recalcula/)
+    expect(text('es')).toMatch(/cuándo salir/)
+    expect(text('en')).toMatch(/when to leave/)
     expect(text('en')).toMatch(/OpenStreetMap/)
     expect(text('en')).toMatch(/beta/)
     expect(text('en')).toMatch(/fountains/)

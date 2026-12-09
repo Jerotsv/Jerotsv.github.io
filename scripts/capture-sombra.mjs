@@ -48,9 +48,11 @@ const shot = async (page, name) => {
 
 const madrid = { from: { label: 'Puerta del Sol', p: SOL }, to: { label: 'Museo del Prado', p: PRADO } }
 
-// 1. Resultado: % de sombra, tiempo, comparación con la más corta y fuentes cerca.
+// 1. Resultado: % de sombra, tiempo, comparación con la más corta, «¿A qué hora salgo?» y fuentes cerca.
 {
   const { page, context } = await open(madrid)
+  await page.getByText(/Si sales a las/).waitFor({ timeout: 60000 })
+  await page.waitForTimeout(500)
   await shot(page, 'sombra-ruta')
   await context.close()
 }

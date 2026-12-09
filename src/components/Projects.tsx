@@ -11,7 +11,7 @@ import { btnPrimary, Chip, Section, Tag } from './ui'
 
 const shots = {
   sombra: [
-    { src: sombraRuta, alt: 'Sombra: ruta de Sol al Prado con el 45 % a la sombra, la comparación con la más corta y las fuentes cercanas' },
+    { src: sombraRuta, alt: 'Sombra: ruta de Sol al Prado con el 45 % a la sombra y la sugerencia de salir más tarde para ir más a la sombra' },
     { src: sombraNav, alt: 'Sombra: navegando en 3D, con el mapa girado hacia donde miras' },
     { src: sombraSevilla, alt: 'Sombra: ruta en Sevilla con datos de OpenStreetMap (beta) y las fuentes de agua cercanas' },
   ],

@@ -220,7 +220,7 @@ const es: Content = {
         id: 'sombra',
         title: 'Sombra',
         description:
-          'App web para ir andando por la sombra: eliges destino y hora, y calcula el camino con más sombra. En Madrid usa la altura de los edificios del Catastro y el arbolado municipal; en el resto de España, OpenStreetMap (beta). Te guía en el móvil y está en español e inglés.',
+          'App web para ir andando por la sombra: eliges destino y hora, y calcula el camino con más sombra y la mejor hora para salir. En Madrid usa la altura de los edificios del Catastro y el arbolado municipal; en el resto de España, OpenStreetMap (beta). Te guía en el móvil y está en español e inglés.',
         pdfDescription: 'App web de rutas a pie por la sombra en España. React, TypeScript, MapLibre y datos abiertos.',
         stack: ['React', 'TypeScript', 'MapLibre', 'Tailwind', 'Vite', 'PWA', 'Vitest'],
         links: [
@@ -233,7 +233,7 @@ const es: Content = {
           sections: [
             { h: 'El problema', p: ['En verano, en Madrid, ir andando a las seis de la tarde por la acera del sol se nota. Los navegadores te dan el camino más corto, no el más fresco, y no saben qué acera está a la sombra a esa hora.'] },
             { h: 'Qué hice', p: ['La diseñé y desarrollé de principio a fin: búsqueda de datos abiertos, diseño de la interfaz pensado para el móvil, el motor que calcula sombras y rutas, y la publicación como app instalable.'] },
-            { h: 'Cómo funciona', p: ['Con la fecha y la hora calcula la posición del sol. Cada edificio del Catastro proyecta su sombra según su número de plantas, y cada árbol del inventario municipal, la de su copa. Revisa cada calle por las dos aceras y busca el camino que menos sol te da, sin alargarlo más de un 30 %.', 'Fuera de Madrid descarga los edificios y árboles de OpenStreetMap solo para la zona de tu ruta. Cuando un edificio no tiene altura, la estima con la de los de alrededor, y la app avisa de que son datos estimados.'] },
+            { h: 'Cómo funciona', p: ['Con la fecha y la hora calcula la posición del sol. Cada edificio del Catastro proyecta su sombra según su número de plantas, y cada árbol del inventario municipal, la de su copa. Revisa cada calle por las dos aceras y busca el camino que menos sol te da, sin alargarlo más de un 30 %.', 'También te dice cuándo salir: calcula la misma ruta cada media hora y, si esperar compensa, te lo sugiere («Si sales a las 21:00, irás un 85 % a la sombra»). Más tarde no siempre es mejor: al cambiar el sol de lado, la sombra cae en otras aceras.', 'Fuera de Madrid descarga los edificios y árboles de OpenStreetMap solo para la zona de tu ruta. Cuando un edificio no tiene altura, la estima con la de los de alrededor, y la app avisa de que son datos estimados.'] },
             {
               h: 'Decisiones',
               p: [
@@ -244,7 +244,7 @@ const es: Content = {
               ],
             },
             { h: 'Guiarte por la calle', p: ['Al empezar la ruta, el mapa gira hacia donde miras y tu posición lleva un haz, como en los navegadores. Si te sales del camino te lo dice y recalcula desde donde estás; al llegar te resume el tiempo y la sombra, y mientras tanto la pantalla no se apaga. La vista 3D de los edificios es opcional.'] },
-            { h: 'Probarla en la calle', p: ['Al usarla en el móvil aparecieron fallos que en el ordenador no se veían: el GPS que tarda dentro de casa, un buscador que no respondía, un encuadre que tapaba la ruta y una sombra que en modo oscuro parecía un bloque negro. Cada uno se reprodujo primero con un test y después se arregló. Tiene más de 190 tests, que se ejecutan antes de cada publicación.'] },
+            { h: 'Probarla en la calle', p: ['Al usarla en el móvil aparecieron fallos que en el ordenador no se veían: el GPS que tarda dentro de casa, un buscador que no respondía, un encuadre que tapaba la ruta y una sombra que en modo oscuro parecía un bloque negro. Cada uno se reprodujo primero con un test y después se arregló. Tiene más de 200 tests, que se ejecutan antes de cada publicación.'] },
           ],
         },
       },
@@ -458,7 +458,7 @@ const en: Content = {
         id: 'sombra',
         title: 'Sombra',
         description:
-          "Web app for walking in the shade: pick a destination and a time, and it finds the shadiest way. In Madrid it uses building heights from Spain's land registry and the city's street trees; in the rest of Spain, OpenStreetMap (beta). It guides you on mobile and is in Spanish and English.",
+          "Web app for walking in the shade: pick a destination and a time, and it finds the shadiest way and the best time to leave. In Madrid it uses building heights from Spain's land registry and the city's street trees; in the rest of Spain, OpenStreetMap (beta). It guides you on mobile and is in Spanish and English.",
         pdfDescription: 'Web app for shady walking routes in Spain. React, TypeScript, MapLibre and open data.',
         stack: ['React', 'TypeScript', 'MapLibre', 'Tailwind', 'Vite', 'PWA', 'Vitest'],
         links: [
@@ -471,7 +471,7 @@ const en: Content = {
           sections: [
             { h: 'The problem', p: ['In a Madrid summer, walking at six in the evening on the sunny side of the street is hard. Navigation apps give you the shortest way, not the coolest one, and they do not know which side is in the shade at that time.'] },
             { h: 'What I did', p: ['I designed and built it end to end: finding open data, a mobile-first interface, the engine that computes shade and routes, and publishing it as an installable app.'] },
-            { h: 'How it works', p: ['From the date and time it works out where the sun is. Every building in the land registry casts a shadow based on its number of floors, and every tree in the city inventory casts the shadow of its crown. It checks both sidewalks of every street and finds the way with the least sun, never more than 30 % longer.', 'Outside Madrid it downloads buildings and trees from OpenStreetMap, only for the area around your route. When a building has no height, it estimates one from the buildings around it, and the app says the data is estimated.'] },
+            { h: 'How it works', p: ['From the date and time it works out where the sun is. Every building in the land registry casts a shadow based on its number of floors, and every tree in the city inventory casts the shadow of its crown. It checks both sidewalks of every street and finds the way with the least sun, never more than 30 % longer.', 'It also tells you when to leave: it works out the same route every half hour and, if waiting pays off, suggests it ("If you leave at 21:00, 85% of the way will be in the shade"). Later is not always better: as the sun moves, the shade falls on other sidewalks.', 'Outside Madrid it downloads buildings and trees from OpenStreetMap, only for the area around your route. When a building has no height, it estimates one from the buildings around it, and the app says the data is estimated.'] },
             {
               h: 'Decisions',
               p: [
@@ -482,7 +482,7 @@ const en: Content = {
               ],
             },
             { h: 'Guiding you on the street', p: ['When you start the route, the map turns to face where you are looking and your position shows a beam, as in navigation apps. If you leave the way it tells you and recalculates from where you are; when you arrive it sums up the time and the shade, and the screen stays on in the meantime. A 3D view of the buildings is optional.'] },
-            { h: 'Testing it on the street', p: ['Using it on mobile revealed bugs I never saw on the computer: GPS that is slow indoors, a search that did not answer, a map that hid the route and a shade layer that looked like a black box in dark mode. Each one was first reproduced with a test and then fixed. It has more than 190 tests, which run before every release.'] },
+            { h: 'Testing it on the street', p: ['Using it on mobile revealed bugs I never saw on the computer: GPS that is slow indoors, a search that did not answer, a map that hid the route and a shade layer that looked like a black box in dark mode. Each one was first reproduced with a test and then fixed. It has more than 200 tests, which run before every release.'] },
           ],
         },
       },
