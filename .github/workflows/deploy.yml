@@ -40,7 +40,7 @@ jobs:
         env:
           VITE_GOATCOUNTER_CODE: ${{ vars.GOATCOUNTER_CODE }}
       - run: npm run pdf
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
