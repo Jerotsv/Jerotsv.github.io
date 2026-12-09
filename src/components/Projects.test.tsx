@@ -20,6 +20,8 @@ describe('proyectos', () => {
     const imgs = within(card).getAllByRole('img')
     expect(imgs).toHaveLength(3)
     for (const img of imgs) expect(img.getAttribute('alt')).toMatch(/^Sombra: /)
+    // ruta en Madrid, navegación en 3D y el resto de España (beta)
+    expect(imgs.map((i) => i.getAttribute('alt')).join(' ')).toMatch(/Sol al Prado.*3D.*Sevilla/)
   })
 
   it('enlaza a la app publicada y al código', () => {

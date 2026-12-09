@@ -98,6 +98,19 @@ describe('Sombra en el portfolio', () => {
     }
   })
 
+  it('el caso de estudio cuenta la v2 en los dos idiomas: España en beta, fuentes y navegación', () => {
+    const text = (lang: 'es' | 'en') => content[lang].projects.main[0].caseStudy!.sections.flatMap((s) => [s.h, ...s.p]).join(' ')
+    expect(text('es')).toMatch(/OpenStreetMap/)
+    expect(text('es')).toMatch(/beta/)
+    expect(text('es')).toMatch(/fuentes de agua/)
+    expect(text('es')).toMatch(/recalcula/)
+    expect(text('en')).toMatch(/OpenStreetMap/)
+    expect(text('en')).toMatch(/beta/)
+    expect(text('en')).toMatch(/fountains/)
+    expect(text('en')).toMatch(/recalculates/)
+    expect(content.es.projects.main[0].caseStudy!.sections).toHaveLength(content.en.projects.main[0].caseStudy!.sections.length)
+  })
+
   it('en el PDF aparece con su dirección corta', () => {
     expect(content.es.projects.main[0].pdfUrl).toBe('jerotsv.github.io/sombra')
   })

@@ -1,7 +1,7 @@
 import { useId, useState } from 'react'
 import sombraRuta from '../assets/sombra-ruta.jpg'
-import sombraMapa from '../assets/sombra-mapa.jpg'
-import sombraComo from '../assets/sombra-como-funciona.jpg'
+import sombraNav from '../assets/sombra-navegacion.jpg'
+import sombraSevilla from '../assets/sombra-sevilla.jpg'
 import fstudio from '../assets/fstudio.jpg'
 import tsHistorias from '../assets/ts-historias.webp'
 import tsLogin from '../assets/ts-login.jpg'
@@ -11,9 +11,9 @@ import { btnPrimary, Chip, Section, Tag } from './ui'
 
 const shots = {
   sombra: [
-    { src: sombraRuta, alt: 'Sombra: ruta de Sol al Prado con el 45 % a la sombra y la comparación con la más corta' },
-    { src: sombraMapa, alt: 'Sombra: mapa con la sombra de los edificios y la ruta, con el panel plegado' },
-    { src: sombraComo, alt: 'Sombra: página «Cómo funciona»' },
+    { src: sombraRuta, alt: 'Sombra: ruta de Sol al Prado con el 45 % a la sombra, la comparación con la más corta y las fuentes cercanas' },
+    { src: sombraNav, alt: 'Sombra: navegando en 3D, con el mapa girado hacia donde miras' },
+    { src: sombraSevilla, alt: 'Sombra: ruta en Sevilla con datos de OpenStreetMap (beta) y las fuentes de agua cercanas' },
   ],
   fstudio: [{ src: fstudio, alt: 'F·STUDIO: portada de la web' }],
   tostado: [

@@ -37,7 +37,7 @@ Si añades una regla de contenido nueva, añádela también como test.
 
 ## Sombra (proyecto destacado)
 
-Sombra (https://jerotsv.github.io/sombra, repositorio `Jerotsv/sombra`) es el **primer** proyecto: tarjeta a todo el ancho con tres capturas de móvil y un caso de estudio desplegable (`caseStudy` en `content.ts`). Las capturas se regeneran con `node scripts/capture-sombra.mjs` desde la app publicada (ruta Sol → Prado, 15 de julio a las 18:30). En el PDF los tres proyectos van en tres columnas para que siga cabiendo en una página.
+Sombra (https://jerotsv.github.io/sombra, repositorio `Jerotsv/sombra`) es el **primer** proyecto: tarjeta a todo el ancho con tres capturas de móvil (ruta en Madrid, navegación en 3D y Sevilla en beta) y un caso de estudio desplegable (`caseStudy` en `content.ts`). Las capturas se regeneran con `node scripts/capture-sombra.mjs` desde la app publicada (Sol → Prado y Catedral de Sevilla → Plaza de España, 15 de julio a las 18:30). En el PDF los tres proyectos van en tres columnas para que siga cabiendo en una página.
 
 ## Commits
 
