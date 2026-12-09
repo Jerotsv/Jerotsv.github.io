@@ -6,7 +6,7 @@ Web de una sola página en https://jerotsv.github.io (repositorio `Jerotsv/Jerot
 
 - Vite 6 con dos entradas (`index.html` = la web, `cv.html` = la hoja A4 del CV), React 18, TypeScript, Tailwind v4 (tokens en `@theme` de `src/index.css`), fuentes de fontsource (Bricolage Grotesque, JetBrains Mono, Newsreader cursiva).
 - `npm test` (Vitest + Testing Library, en `src/**/*.test.ts(x)`) · `npm run dev` · `npm run build` · `npm run pdf` (Playwright imprime `dist/cv-es.pdf` y `dist/cv-en.pdf` y falla si algo se sale del A4 con menos de 6 mm de margen) · `npm run build:all`.
-- Publicación: `.github/workflows/deploy.yml` construye, genera los PDF y publica en GitHub Pages en cada push a `main`. Estadísticas opcionales con GoatCounter (variable de repositorio `GOATCOUNTER_CODE`; inactivas si no existe).
+- Publicación: `.github/workflows/deploy.yml` construye, genera los PDF y publica en GitHub Pages en cada push a `main`. Estadísticas con GoatCounter: la variable de repositorio `GOATCOUNTER_CODE` vale `jerotsv-portfolio` (panel en jerotsv-portfolio.goatcounter.com; Sombra usa el sitio `jerots` de la misma cuenta). Sin la variable, no se carga. No cuenta en localhost. La descarga del CV se registra como evento `cv-download-es`/`-en`.
 
 ## Tests
 
