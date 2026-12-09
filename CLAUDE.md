@@ -5,8 +5,19 @@ Web de una sola página en https://jerotsv.github.io (repositorio `Jerotsv/Jerot
 ## Stack y comandos
 
 - Vite 6 con dos entradas (`index.html` = la web, `cv.html` = la hoja A4 del CV), React 18, TypeScript, Tailwind v4 (tokens en `@theme` de `src/index.css`), fuentes de fontsource (Bricolage Grotesque, JetBrains Mono, Newsreader cursiva).
-- `npm run dev` · `npm run build` · `npm run pdf` (Playwright imprime `dist/cv-es.pdf` y `dist/cv-en.pdf` y falla si algo se sale del A4 con menos de 6 mm de margen) · `npm run build:all`.
+- `npm test` (Vitest + Testing Library, en `src/**/*.test.ts(x)`) · `npm run dev` · `npm run build` · `npm run pdf` (Playwright imprime `dist/cv-es.pdf` y `dist/cv-en.pdf` y falla si algo se sale del A4 con menos de 6 mm de margen) · `npm run build:all`.
 - Publicación: `.github/workflows/deploy.yml` construye, genera los PDF y publica en GitHub Pages en cada push a `main`. Estadísticas opcionales con GoatCounter (variable de repositorio `GOATCOUNTER_CODE`; inactivas si no existe).
+
+## Tests
+
+Norma del autor para todos sus proyectos: **cada cambio va con sus tests y `npm test` debe pasar antes de subir**. GitHub Actions ejecuta los tests antes de publicar y, si fallan, no se publica.
+
+- `src/content.test.ts`: ES/EN con la misma estructura, y las reglas de contenido de abajo (sin teléfono, sin «Disponible para incorporación», sin nombres de herramientas de IA, titular, «Actualidad», enlaces https).
+- `src/App.test.tsx`: la web completa en los dos idiomas, anclas que existen, imágenes con `alt`, cambio de idioma, enlace al PDF correcto.
+- `src/cv/CvPage.test.tsx`, `src/lib/lang.test.ts`, `src/seo.test.ts` (noindex y robots.txt).
+- `src/test/setup.ts`: sustitutos de APIs que jsdom no trae. Node 26 tapa el `localStorage` de jsdom; por eso se usa uno en memoria.
+
+Si añades una regla de contenido nueva, añádela también como test.
 
 ## Dónde está cada cosa
 

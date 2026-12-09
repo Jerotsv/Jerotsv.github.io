@@ -1,0 +1,88 @@
+import { describe, expect, it } from 'vitest'
+import { contact, content, pdfFileName, pdfHref } from './content'
+
+/** Describe la forma de un valor: claves de objetos y longitud de listas, sin el texto. */
+function shape(v: unknown): unknown {
+  if (Array.isArray(v)) return v.map(shape)
+  if (v && typeof v === 'object') {
+    return Object.fromEntries(Object.entries(v).sort(([a], [b]) => a.localeCompare(b)).map(([k, x]) => [k, shape(x)]))
+  }
+  return typeof v
+}
+
+/** Todas las cadenas de texto de un valor, para buscar en ellas. */
+function strings(v: unknown): string[] {
+  if (typeof v === 'string') return [v]
+  if (Array.isArray(v)) return v.flatMap(strings)
+  if (v && typeof v === 'object') return Object.values(v).flatMap(strings)
+  return []
+}
+
+const all = [...strings(content.es), ...strings(content.en), ...strings(contact)]
+
+describe('contenido ES/EN', () => {
+  it('español e inglés tienen exactamente la misma estructura', () => {
+    expect(shape(content.en)).toEqual(shape(content.es))
+  })
+
+  it('no hay textos vacíos', () => {
+    for (const lang of ['es', 'en'] as const) {
+      for (const s of strings(content[lang])) expect(s.trim().length, `texto vacío en ${lang}`).toBeGreaterThan(0)
+    }
+  })
+
+  it('los identificadores (ids, anclas, enlaces) son iguales en los dos idiomas', () => {
+    expect(content.en.spine.map((s) => [s.id, s.target, s.era])).toEqual(content.es.spine.map((s) => [s.id, s.target, s.era]))
+    expect(content.en.trajectory.jobs.map((j) => j.id)).toEqual(content.es.trajectory.jobs.map((j) => j.id))
+    expect(content.en.projects.main.map((p) => [p.id, p.links.map((l) => l.href)])).toEqual(
+      content.es.projects.main.map((p) => [p.id, p.links.map((l) => l.href)]),
+    )
+  })
+})
+
+describe('reglas de contenido', () => {
+  it('no aparece ningún teléfono', () => {
+    for (const s of all) {
+      expect(s, s).not.toMatch(/(\+34|\b[6789]\d{2}[\s.-]?\d{3}[\s.-]?\d{3}\b)/)
+      expect(s.toLowerCase(), s).not.toMatch(/tel[eé]fono|\bphone\b|tel:/)
+    }
+  })
+
+  it('no aparece «Disponible para incorporación»', () => {
+    for (const s of all) expect(s.toLowerCase()).not.toContain('disponible para incorporación')
+  })
+
+  it('no se nombran herramientas concretas de IA', () => {
+    for (const s of all) expect(s, s).not.toMatch(/\b(ChatGPT|Claude|Copilot|Cursor|Gemini|Midjourney)\b/)
+  })
+
+  it('el titular es el acordado y pone el foco en UX/UI', () => {
+    expect(content.es.hero.role).toBe('Full Stack Developer Junior · UX/UI')
+    expect(content.en.hero.role).toMatch(/Full Stack Developer.*UX\/UI$/)
+  })
+
+  it('«Actualidad» va con mayúscula', () => {
+    for (const s of strings(content.es)) expect(s).not.toMatch(/\bactualidad\b/)
+  })
+})
+
+describe('enlaces y contacto', () => {
+  it('el correo es válido', () => {
+    expect(contact.email).toMatch(/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/)
+  })
+
+  it('todos los enlaces externos usan https', () => {
+    const hrefs = [contact.linkedin, contact.github, ...content.es.projects.main.flatMap((p) => p.links.map((l) => l.href))]
+    for (const h of hrefs) expect(h, h).toMatch(/^https:\/\//)
+  })
+
+  it('las direcciones que se imprimen en el PDF van sin protocolo', () => {
+    for (const p of content.es.projects.main) expect(p.pdfUrl, p.pdfUrl).not.toMatch(/^https?:/)
+  })
+
+  it('el CV tiene una ruta por idioma y un nombre de archivo sin acentos', () => {
+    expect(pdfHref('es')).toBe('/cv-es.pdf')
+    expect(pdfHref('en')).toBe('/cv-en.pdf')
+    expect(pdfFileName).toMatch(/^[\x20-\x7E]+\.pdf$/)
+  })
+})

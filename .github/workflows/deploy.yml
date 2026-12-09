@@ -24,6 +24,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Tests (si fallan, no se publica)
+        run: npm test
       - run: npx playwright install --with-deps chromium
       - run: npm run build
         env:
