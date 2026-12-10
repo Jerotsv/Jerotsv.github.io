@@ -2,6 +2,9 @@ import { useId, useState } from 'react'
 import sombraRuta from '../assets/sombra-ruta.webp'
 import sombraNav from '../assets/sombra-navegacion.webp'
 import sombraSevilla from '../assets/sombra-sevilla.webp'
+import tomaAhora from '../assets/toma-ahora.webp'
+import tomaPastillero from '../assets/toma-pastillero.webp'
+import tomaNoche from '../assets/toma-noche.webp'
 import fstudio from '../assets/fstudio.webp'
 import tsHistorias from '../assets/ts-historias.webp'
 import tsLogin from '../assets/ts-login.webp'
@@ -12,6 +15,7 @@ import { btnPrimary, Chip, Section, Tag } from './ui'
 /** Capturas de cada proyecto; sus textos alternativos están en content.ts (shots), en cada idioma. */
 const SHOTS: Record<Project['id'], string[]> = {
   sombra: [sombraRuta, sombraNav, sombraSevilla],
+  toma: [tomaAhora, tomaPastillero, tomaNoche],
   fstudio: [fstudio],
   tostado: [tsHistorias, tsLogin, tsEscribir],
 }
@@ -35,7 +39,7 @@ export function Projects({ t }: { t: Content }) {
 }
 
 /**
- * Proyecto destacado (Sombra): ocupa todo el ancho, enseña las capturas de móvil a la vez
+ * Proyecto destacado (Sombra, Toma a toma): ocupa todo el ancho, enseña las capturas de móvil a la vez
  * y tiene un caso de estudio desplegable.
  */
 function FeaturedCard({ project }: { project: Project }) {

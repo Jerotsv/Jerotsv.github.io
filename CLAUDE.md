@@ -39,7 +39,11 @@ Si añades una regla de contenido nueva, añádela también como test.
 
 ## Sombra (proyecto destacado)
 
-Sombra (https://jerotsv.github.io/sombra, repositorio `Jerotsv/sombra`) es el **primer** proyecto: tarjeta a todo el ancho con tres capturas de móvil (ruta en Madrid, navegación en 3D y Sevilla en beta) y un caso de estudio desplegable (`caseStudy` en `content.ts`). Las capturas son WebP reducidas al tamaño en que se ven (`scripts/webp.mjs`) y se regeneran con `node scripts/capture-sombra.mjs` desde la app publicada (Sol → Prado y Catedral de Sevilla → Plaza de España, 15 de julio a las 18:30). En el PDF los tres proyectos van en tres columnas para que siga cabiendo en una página.
+Sombra (https://jerotsv.github.io/sombra, repositorio `Jerotsv/sombra`) es el **primer** proyecto: tarjeta a todo el ancho con tres capturas de móvil (ruta en Madrid, navegación en 3D y Sevilla en beta) y un caso de estudio desplegable (`caseStudy` en `content.ts`). Las capturas son WebP reducidas al tamaño en que se ven (`scripts/webp.mjs`) y se regeneran con `node scripts/capture-sombra.mjs` desde la app publicada (Sol → Prado y Catedral de Sevilla → Plaza de España, 15 de julio a las 18:30). En el PDF los cuatro proyectos van en dos columnas para que siga cabiendo en una página (en cuatro columnas el texto se partía demasiado y no cabía).
+
+## Toma a toma (segundo proyecto destacado)
+
+Toma a toma (https://jerotsv.github.io/toma-a-toma, repositorio `Jerotsv/toma-a-toma`), app de medicación familiar compartida, va **segunda**, con la misma tarjeta que Sombra: tres capturas de móvil («Ahora», el pastillero de «Casa» y el de «Papás» en modo noche) y caso de estudio. Las capturas se regeneran con `node scripts/capture-toma.mjs` desde la app publicada, con la familia de ejemplo y el reloj fijo (martes 14 de julio de 2026, 14:40). En inglés se dice «device» en vez de «phone»: la regla de «sin teléfono» prohíbe esa palabra. Si cambia el número de tests de la app, actualízalo en el caso de estudio.
 
 ## Commits
 

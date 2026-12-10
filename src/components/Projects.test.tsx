@@ -35,7 +35,7 @@ describe('proyectos', () => {
     const t = content[lang]
     const cs = t.projects.main[0].caseStudy!
     render(<Projects t={t} />)
-    const toggle = screen.getByRole('button', { name: cs.open })
+    const toggle = within(screen.getByRole('article', { name: 'Sombra' })).getByRole('button', { name: cs.open })
     expect(toggle).toHaveAttribute('aria-expanded', 'false')
     expect(screen.queryByRole('heading', { name: cs.sections[0].h })).toBeNull()
     await userEvent.click(toggle)
@@ -43,6 +43,22 @@ describe('proyectos', () => {
     for (const s of cs.sections) expect(screen.getByRole('heading', { name: s.h })).toBeInTheDocument()
     await userEvent.click(toggle)
     expect(screen.queryByRole('heading', { name: cs.sections[0].h })).toBeNull()
+  })
+
+  it('Toma a toma es el segundo proyecto, destacado como Sombra: tres capturas, enlaces y caso de estudio', async () => {
+    expect(content.es.projects.main[1].id).toBe('toma')
+    expect(content.en.projects.main[1].id).toBe('toma')
+    render(<Projects t={content.es} />)
+    const card = screen.getByRole('article', { name: 'Toma a toma' })
+    const imgs = within(card).getAllByRole('img')
+    expect(imgs).toHaveLength(3)
+    for (const img of imgs) expect(img.getAttribute('alt')).toMatch(/^Toma a toma: /)
+    expect(imgs.map((i) => i.getAttribute('alt')).join(' ')).toMatch(/Ahora.*pastillero.*modo noche/)
+    expect(within(card).getByRole('link', { name: 'Abrir la app' })).toHaveAttribute('href', 'https://jerotsv.github.io/toma-a-toma/')
+    expect(within(card).getByRole('link', { name: 'Ver código' })).toHaveAttribute('href', 'https://github.com/Jerotsv/toma-a-toma')
+    const toggle = within(card).getByRole('button', { name: 'Caso de estudio' })
+    await userEvent.click(toggle)
+    expect(within(card).getByRole('heading', { name: 'Datos de salud' })).toBeInTheDocument()
   })
 
   it('los demás proyectos siguen con su galería', () => {

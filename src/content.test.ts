@@ -90,6 +90,23 @@ describe('enlaces y contacto', () => {
   })
 })
 
+describe('Toma a toma en el portfolio', () => {
+  it.each(['es', 'en'] as const)('tiene caso de estudio con el problema, el diseño y la seguridad de los datos (%s)', (lang) => {
+    const p = content[lang].projects.main[1]
+    expect(p.id).toBe('toma')
+    expect(p.caseStudy!.sections.length).toBe(content.es.projects.main[1].caseStudy!.sections.length)
+    expect(p.shots).toHaveLength(3)
+    const text = p.caseStudy!.sections.flatMap((s) => [s.h, ...s.p]).join(' ')
+    expect(text).toMatch(lang === 'es' ? /pastillero/ : /pillbox/)
+    expect(text).toMatch(lang === 'es' ? /no recomienda dosis/ : /doesn’t recommend doses/)
+    expect(text).toMatch(lang === 'es' ? /Unión Europea/ : /European Union/)
+  })
+
+  it('en el PDF aparece con su dirección corta', () => {
+    expect(content.es.projects.main[1].pdfUrl).toBe('jerotsv.github.io/toma-a-toma')
+  })
+})
+
 describe('Sombra en el portfolio', () => {
   it.each(['es', 'en'] as const)('tiene caso de estudio con problema, decisiones y resultado (%s)', (lang) => {
     const p = content[lang].projects.main[0]

@@ -25,4 +25,11 @@ describe('hoja del CV (PDF)', () => {
     expect(sombra).toBeTruthy()
     expect(sombra.querySelectorAll('wbr')).toHaveLength(1)
   })
+
+  it.each(['es', 'en'] as const)('lista los cuatro proyectos, con Toma a toma el segundo (%s)', (lang) => {
+    const { container } = render(<CvPage t={content[lang]} />)
+    const titles = [...container.querySelectorAll('.proj > div > b')].map((b) => b.textContent)
+    expect(titles).toEqual(['Sombra', 'Toma a toma', 'F·STUDIO by Forestadent', 'Tostado Sánchez'])
+    expect(container.textContent).toContain('jerotsv.github.io/toma-a-toma')
+  })
 })

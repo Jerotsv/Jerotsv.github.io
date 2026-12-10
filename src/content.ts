@@ -35,7 +35,7 @@ export interface CaseStudy {
 }
 
 export interface Project {
-  id: 'sombra' | 'fstudio' | 'tostado'
+  id: 'sombra' | 'toma' | 'fstudio' | 'tostado'
   title: string
   description: string
   pdfDescription: string
@@ -249,6 +249,49 @@ const es: Content = {
             },
             { h: 'Guiarte por la calle', p: ['Al empezar la ruta, el mapa gira hacia donde miras y tu posición lleva un haz, como en los navegadores. Si te sales del camino te lo dice y recalcula desde donde estás; al llegar te resume el tiempo y la sombra, y mientras tanto la pantalla no se apaga. La vista 3D de los edificios es opcional.'] },
             { h: 'Probarla en la calle', p: ['Al usarla en el móvil aparecieron fallos que en el ordenador no se veían: el GPS que tarda dentro de casa, un buscador que no respondía, un encuadre que tapaba la ruta y una sombra que en modo oscuro parecía un bloque negro. Cada uno se reprodujo primero con un test y después se arregló. Tiene más de 200 tests, que se ejecutan antes de cada publicación.'] },
+          ],
+        },
+      },
+      {
+        id: 'toma',
+        title: 'Toma a toma',
+        description:
+          'App para cuidar entre varios a quien toma medicinas (niños, mayores y también mascotas): quién le dio qué, a qué hora y cuándo toca la siguiente. Grupos privados por invitación, al momento en todos los móviles y también sin conexión.',
+        pdfDescription: 'App de medicación familiar compartida en tiempo real. React, TypeScript, Supabase y PostgreSQL.',
+        stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind', 'PWA', 'Vitest'],
+        links: [
+          { label: 'Abrir la app', href: 'https://jerotsv.github.io/toma-a-toma/' },
+          { label: 'Ver código', href: 'https://github.com/Jerotsv/toma-a-toma' },
+        ],
+        pdfUrl: 'jerotsv.github.io/toma-a-toma',
+        shots: [
+          'Toma a toma: la vista «Ahora», con lo que se puede dar ya y las próximas tomas de toda la familia',
+          'Toma a toma: el pastillero de «Casa», con lo que ya se dio por la mañana, «Dar ahora» y la hora de la próxima',
+          'Toma a toma: el pastillero de «Papás» en modo noche',
+        ],
+        caseStudy: {
+          open: 'Caso de estudio',
+          sections: [
+            { h: 'El problema', p: ['Cuando varios cuidan de la misma persona (un niño con fiebre, el abuelo con su anticoagulante o el perro con su tratamiento), nadie sabe seguro si ya se le dio la medicina ni cuándo toca la siguiente. Se acaba preguntando por el grupo de mensajes o, peor, dando dos veces la misma toma.'] },
+            { h: 'Qué hice', p: ['La diseñé y desarrollé de principio a fin: las preguntas a la familia sobre cómo se organizan, cinco propuestas de pantalla, la paleta y el logotipo, la app y la base de datos con sus reglas de seguridad.'] },
+            {
+              h: 'Diseño',
+              p: [
+                'Probé cinco formas de enseñar el día (una conversación, un reloj de 24 horas, un pastillero, una línea del día y cifras grandes) y elegí el pastillero: una fila por medicina y tres compartimentos, mañana, tarde y noche, como el de casa.',
+                'Se usa con prisa, con un niño en brazos o a oscuras: botones grandes, un color suave para cada persona o mascota y un modo noche que no deslumbra.',
+                'Avisa pero no bloquea: si es antes de tiempo o si otra persona la acaba de dar, lo dice y deja decidir. Y deja claro que no recomienda dosis.',
+              ],
+            },
+            {
+              h: 'Cómo funciona',
+              p: [
+                'Grupos privados como los de mensajería («Casa», «Papás»): se entra sin registro con un enlace que vale 48 horas y que un administrador puede anular.',
+                'Lo que da cada uno llega al momento a los demás móviles. Sin conexión, la toma se ve igual y se envía sola al volver, sin duplicarse.',
+                'Antes de crear un grupo se puede probar con una familia de ejemplo que solo se guarda en el móvil.',
+              ],
+            },
+            { h: 'Datos de salud', p: ['Las reglas de quién ve y cambia qué están en la propia base de datos (PostgreSQL en la Unión Europea), no en la app: quien no es del grupo no ve nada, una toma solo la apunta quien la da, el tiempo real va por un canal privado de cada grupo y el historial se borra solo a los 12 meses. Solo apodos: ni edad ni peso.'] },
+            { h: 'Probarla con dos móviles', p: ['Usándola en dos móviles a la vez aparecieron fallos que con uno no se ven, como relojes que no coinciden o una conexión que vuelve a mitad de un envío. Cada uno se reprodujo primero con un test y después se arregló. Tiene 145 tests (75 de la app y 70 de las reglas de la base de datos), que se ejecutan antes de cada publicación.'] },
           ],
         },
       },
@@ -491,6 +534,49 @@ const en: Content = {
             },
             { h: 'Guiding you on the street', p: ['When you start the route, the map turns to face where you are looking and your position shows a beam, as in navigation apps. If you leave the way it tells you and recalculates from where you are; when you arrive it sums up the time and the shade, and the screen stays on in the meantime. A 3D view of the buildings is optional.'] },
             { h: 'Testing it on the street', p: ['Using it on mobile revealed bugs I never saw on the computer: GPS that is slow indoors, a search box that didn’t respond, a map that hid the route and a shade layer that looked like a black box in dark mode. Each one was first reproduced with a test and then fixed. It has more than 200 tests, which run before every release.'] },
+          ],
+        },
+      },
+      {
+        id: 'toma',
+        title: 'Toma a toma',
+        description:
+          'App for sharing the care of someone who takes medicine (children, older people and pets too): who gave what, at what time, and when the next dose is due. Private invite-only groups, instant on every device and offline too.',
+        pdfDescription: 'Shared family medication app in real time. React, TypeScript, Supabase and PostgreSQL.',
+        stack: ['React', 'TypeScript', 'Supabase', 'PostgreSQL', 'Tailwind', 'PWA', 'Vitest'],
+        links: [
+          { label: 'Open the app', href: 'https://jerotsv.github.io/toma-a-toma/' },
+          { label: 'View code', href: 'https://github.com/Jerotsv/toma-a-toma' },
+        ],
+        pdfUrl: 'jerotsv.github.io/toma-a-toma',
+        shots: [
+          'Toma a toma: the “Now” view, with what can be given now and the family’s next doses',
+          'Toma a toma: the pillbox for “Casa” (home), with this morning’s doses, “Give now” and the time of the next one',
+          'Toma a toma: the pillbox for “Papás” (parents) in night mode',
+        ],
+        caseStudy: {
+          open: 'Case study',
+          sections: [
+            { h: 'The problem', p: ['When several people care for the same person (a child with a fever, a grandfather on blood thinners or a dog on a course of treatment), nobody knows for sure whether the medicine was already given or when the next dose is due. People end up asking in the family chat or, worse, giving the same dose twice.'] },
+            { h: 'What I did', p: ['I designed and built it end to end: asking the family how they organise themselves, five screen proposals, the palette and the logo, the app and the database with its security rules.'] },
+            {
+              h: 'Design',
+              p: [
+                'I tried five ways of showing the day (a conversation, a 24-hour clock, a pillbox, a day timeline and big numbers) and chose the pillbox: one row per medicine and three compartments, morning, afternoon and night, like the one at home.',
+                'It gets used in a hurry, with a child in your arms or in the dark: big buttons, a soft colour for each person or pet and a night mode that doesn’t dazzle.',
+                'It warns but never blocks: if it’s too early or someone else has just given it, it says so and lets you decide. And it makes clear it doesn’t recommend doses.',
+              ],
+            },
+            {
+              h: 'How it works',
+              p: [
+                'Private groups like those in messaging apps (“Home”, “Parents”): you join without signing up through a link that lasts 48 hours and that an admin can revoke.',
+                'What each person gives shows up instantly on the other devices. Offline, the dose shows just the same and is sent on its own when you’re back, without duplicates.',
+                'Before creating a group you can try it with a sample family that is only saved on your device.',
+              ],
+            },
+            { h: 'Health data', p: ['The rules on who sees and changes what live in the database itself (PostgreSQL in the European Union), not in the app: outsiders see nothing, only the person giving a dose can log it, real-time updates go through a private channel per group and the history deletes itself after 12 months. Nicknames only: no age or weight.'] },
+            { h: 'Testing it on two devices', p: ['Using it on two devices at once surfaced bugs you don’t see with one, like clocks that don’t match or a connection that comes back in the middle of sending. Each one was first reproduced with a test and then fixed. It has 145 tests (75 for the app and 70 for the database rules), which run before every release.'] },
           ],
         },
       },
