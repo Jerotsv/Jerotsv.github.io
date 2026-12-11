@@ -21,6 +21,7 @@ export function Footer({ t }: { t: Content }) {
             GitHub
           </a>
         </div>
+        <p className="mt-8 max-w-[68ch] text-sm text-mute">{t.footer.privacy}</p>
       </div>
     </footer>
   )

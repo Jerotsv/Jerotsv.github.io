@@ -93,7 +93,8 @@ export interface Content {
   projects: { title: string; main: Project[]; others: MiniProject[]; othersPdf: string; gallery: string; prev: string; next: string }
   stack: { title: string; groups: { id: string; title: string; items: string[] }[] }
   education: { title: string; current: string; degrees: string; courses: string; items: EducationItem[] }
-  footer: { title: string }
+  /** privacy: aviso de privacidad (RGPD art. 13), corto: quién, qué se cuenta, base legal y derechos. */
+  footer: { title: string; privacy: string }
   pdf: { experience: string; projects: string; stack: string; education: string; webVersion: string }
 }
 
@@ -292,7 +293,7 @@ const es: Content = {
               ],
             },
             { h: 'Datos de salud', p: ['Las reglas de quién ve y cambia qué están en la propia base de datos (PostgreSQL en la Unión Europea), no en la app: quien no es del grupo no ve nada, una toma solo la apunta quien la da, el tiempo real va por un canal privado de cada grupo y el historial se borra solo a los 12 meses. Solo apodos: ni edad ni peso.'] },
-            { h: 'Probarla con dos móviles', p: ['Usándola en dos móviles a la vez aparecieron fallos que con uno no se ven, como relojes que no coinciden o una conexión que vuelve a mitad de un envío. Cada uno se reprodujo primero con un test y después se arregló. Tiene 211 tests (119 de la app y 92 de las reglas de la base de datos), que se ejecutan antes de cada publicación.'] },
+            { h: 'Probarla con dos móviles', p: ['Usándola en dos móviles a la vez aparecieron fallos que con uno no se ven, como relojes que no coinciden o una conexión que vuelve a mitad de un envío. Cada uno se reprodujo primero con un test y después se arregló. Tiene 250 tests (139 de la app y 111 de las reglas de la base de datos), que se ejecutan antes de cada publicación.'] },
           ],
         },
       },
@@ -379,7 +380,10 @@ const es: Content = {
       },
     ],
   },
-  footer: { title: 'Hablemos' },
+  footer: {
+    title: 'Hablemos',
+    privacy: 'Privacidad: web personal de Jerónimo Tostado (jeronimotsv@gmail.com). Las visitas y las descargas del CV se cuentan con GoatCounter, sin cookies y sin identificarte (interés legítimo, art. 6.1.f RGPD). GitHub aloja la web y registra direcciones IP. Si me escribes, uso tu correo solo para responderte. Puedes ejercer tus derechos escribiéndome y reclamar ante la Agencia Española de Protección de Datos (aepd.es).',
+  },
   pdf: { experience: 'Experiencia', projects: 'Proyectos', stack: 'Stack', education: 'Formación', webVersion: 'Versión web con más detalle en' },
 }
 
@@ -578,7 +582,7 @@ const en: Content = {
               ],
             },
             { h: 'Health data', p: ['The rules on who sees and changes what live in the database itself (PostgreSQL in the European Union), not in the app: outsiders see nothing, only the person giving a dose can log it, real-time updates go through a private channel per group and the history deletes itself after 12 months. Nicknames only: no age or weight.'] },
-            { h: 'Testing it on two devices', p: ['Using it on two devices at once surfaced bugs you don’t see with one, like clocks that don’t match or a connection that comes back in the middle of sending. Each one was first reproduced with a test and then fixed. It has 211 tests (119 for the app and 92 for the database rules), which run before every release.'] },
+            { h: 'Testing it on two devices', p: ['Using it on two devices at once surfaced bugs you don’t see with one, like clocks that don’t match or a connection that comes back in the middle of sending. Each one was first reproduced with a test and then fixed. It has 250 tests (139 for the app and 111 for the database rules), which run before every release.'] },
           ],
         },
       },
@@ -665,7 +669,10 @@ const en: Content = {
       },
     ],
   },
-  footer: { title: "Let's talk" },
+  footer: {
+    title: "Let's talk",
+    privacy: 'Privacy: personal website of Jerónimo Tostado (jeronimotsv@gmail.com). Visits and CV downloads are counted with GoatCounter, without cookies and without identifying you (legitimate interest, GDPR art. 6.1.f). GitHub hosts the site and logs IP addresses. If you email me, I only use your address to reply. You can exercise your rights by writing to me and complain to the Spanish Data Protection Agency (aepd.es).',
+  },
   pdf: { experience: 'Experience', projects: 'Projects', stack: 'Stack', education: 'Education', webVersion: 'More detail on the web version at' },
 }
 

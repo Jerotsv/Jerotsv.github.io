@@ -68,3 +68,12 @@ describe('la web', () => {
     expect(screen.getByRole('heading', { level: 1 })).toBeInTheDocument()
   })
 })
+
+describe('privacidad', () => {
+  it.each(['es', 'en'] as const)('el pie explica qué se cuenta, quién es el responsable y dónde reclamar (%s)', (lang) => {
+    const { privacy } = content[lang].footer
+    expect(privacy).toContain(contact.email)
+    expect(privacy).toMatch(/GoatCounter/)
+    expect(privacy).toMatch(/aepd\.es/)
+  })
+})

@@ -16,7 +16,10 @@ React · TypeScript · Tailwind CSS 4 · Vite · Playwright (PDF) · GitHub Page
 npm install
 npx playwright install chromium   # solo la primera vez
 npm run dev                        # desarrollo en http://localhost:5173
+npm run check                      # tipos + ESLint + tests
 npm run build:all                  # web + dist/cv-es.pdf + dist/cv-en.pdf
+node scripts/capture-sombra.mjs    # actualiza las capturas de Sombra
+node scripts/capture-toma.mjs      # actualiza las capturas de Toma a toma
 node scripts/capture-fstudio.mjs   # actualiza la captura de forestadent.studio
 ```
 
@@ -29,3 +32,7 @@ Cada push a `main` ejecuta `.github/workflows/deploy.yml`: compila, genera los P
 Analítica (opcional): crea una variable de repositorio `GOATCOUNTER_CODE` con el código de tu cuenta de GoatCounter.
 
 La web no es indexable: `noindex, nofollow` en el HTML y los PDF bloqueados en `robots.txt`.
+
+## Licencia
+
+Todos los derechos reservados: código, textos, foto, CV y capturas © Jerónimo Tostado. F·STUDIO y Forestadent son marcas de su titular; las capturas se muestran con su permiso. Las fuentes (Bricolage Grotesque, JetBrains Mono, Newsreader) son de licencia SIL Open Font License.

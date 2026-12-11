@@ -6,8 +6,8 @@ Web de una sola página en https://jerotsv.github.io (repositorio `Jerotsv/Jerot
 
 - Vite 6 con dos entradas (`index.html` = la web, `cv.html` = la hoja A4 del CV), React 18, TypeScript, Tailwind v4 (tokens en `@theme` de `src/index.css`), fuentes de fontsource (Bricolage Grotesque, JetBrains Mono, Newsreader cursiva).
 - `npm run check` = tipos (`typecheck`) + revisión del código (`lint`: ESLint con reglas de accesibilidad jsx-a11y) + tests. Node 22 (`.nvmrc`).
-- `npm test` (Vitest + Testing Library, en `src/**/*.test.ts(x)`) · `npm run dev` · `npm run build` · `npm run pdf` (Playwright imprime `dist/cv-es.pdf` y `dist/cv-en.pdf` y falla si algo se sale del A4 con menos de 6 mm de margen) · `npm run build:all`.
-- Publicación: `.github/workflows/deploy.yml` construye, genera los PDF y publica en GitHub Pages en cada push a `main`. Estadísticas con GoatCounter: la variable de repositorio `GOATCOUNTER_CODE` vale `jerotsv-portfolio` (panel en jerotsv-portfolio.goatcounter.com; Sombra usa el sitio `jerots` de la misma cuenta). Sin la variable (o si no es un subdominio válido), no se carga. `comprobar.yml` repite las comprobaciones en cada petición de cambio (p. ej. las de Dependabot), sin publicar. No cuenta en localhost. La descarga del CV se registra como evento `cv-download-es`/`-en`.
+- `npm test` (Vitest + Testing Library, en `src/**/*.test.ts(x)`) · `npm run dev` · `npm run build` · `npm run pdf` (Playwright imprime `dist/cv-es.pdf` y `dist/cv-en.pdf` y falla si algo se sale del A4 con menos de 6 mm de margen o si el PDF no sale etiquetado, es decir, accesible) · `npm run build:all`.
+- Publicación: `.github/workflows/deploy.yml` construye, genera los PDF y publica en GitHub Pages en cada push a `main`. Estadísticas con GoatCounter: la variable de repositorio `GOATCOUNTER_CODE` vale `jerotsv-portfolio` (panel en jerotsv-portfolio.goatcounter.com; Sombra usa el sitio `jerots` de la misma cuenta). Sin la variable (o si no es un subdominio válido), no se carga. `comprobar.yml` repite las comprobaciones en cada petición de cambio (p. ej. las de Dependabot), también la del PDF en un A4, sin publicar. No cuenta en localhost. La descarga del CV se registra como evento `cv-download-es`/`-en`.
 
 ## Tests
 
@@ -16,7 +16,8 @@ Norma del autor para todos sus proyectos: **cada cambio va con sus tests y `npm 
 - `src/content.test.ts`: ES/EN con la misma estructura, y las reglas de contenido de abajo (sin teléfono, sin «Disponible para incorporación», sin nombres de herramientas de IA, titular, «Actualidad», enlaces https).
 - `src/App.test.tsx`: la web completa en los dos idiomas, anclas que existen, imágenes con `alt`, cambio de idioma, enlace al PDF correcto.
 - `src/components/Journey.test.tsx` (teclado, ratón, dedo: desplazar la página no cambia de etapa) y `Nav.test.tsx` (secciones y scrollspy).
-- `src/cv/CvPage.test.tsx`, `src/lib/lang.test.ts`, `src/seo.test.ts` (noindex y robots.txt).
+- `src/components/Projects.test.tsx` (orden de los proyectos, capturas con `alt`, casos de estudio).
+- `src/cv/CvPage.test.tsx`, `src/lib/lang.test.ts`, `src/lib/analytics.test.ts` (GoatCounter), `src/seo.test.ts` (noindex y robots.txt), `src/ci.test.ts` (los dos flujos de GitHub Actions generan el PDF).
 - `src/test/setup.ts`: sustitutos de APIs que jsdom no trae. Node 26 tapa el `localStorage` de jsdom; por eso se usa uno en memoria.
 
 Si añades una regla de contenido nueva, añádela también como test.

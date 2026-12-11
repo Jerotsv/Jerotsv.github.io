@@ -30,13 +30,17 @@ try {
     })
     if (overflow) throw new Error(`El CV (${lang}) no cabe en una página A4: ${overflow}`)
 
-    await page.pdf({
+    // tagged: PDF accesible (títulos, listas y orden de lectura) para lectores de pantalla y
+    // para los programas de selección de personal que leen el CV.
+    const pdf = await page.pdf({
       path: `dist/cv-${lang}.pdf`,
       format: 'A4',
       printBackground: true,
       margin: { top: 0, right: 0, bottom: 0, left: 0 },
       pageRanges: '1',
+      tagged: true,
     })
+    if (!pdf.includes('/StructTreeRoot')) throw new Error(`El CV (${lang}) no es un PDF accesible (sin etiquetas)`)
     console.log(`✓ dist/cv-${lang}.pdf`)
     await page.close()
   }

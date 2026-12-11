@@ -5,7 +5,7 @@
 @page { size: A4; margin: 0; }
 
 :root {
-  --bg: #14202a; --ink: #e9eff3; --mute: #94a8b7; --tl: #79c7c3; --tld: #2f8a85;
+  --bg: #14202a; --ink: #e9eff3; --mute: #94a8b7; --tl: #79c7c3; --tld: #2a7f7a;
   --ret: #8796a3; --ambd: #a8681c; --txt: #17232e; --txt2: #4f5d69; --rule: #dde3e8;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
